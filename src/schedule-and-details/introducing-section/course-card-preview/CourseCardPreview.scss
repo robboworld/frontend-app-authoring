@@ -251,7 +251,8 @@
 // --- «Мои курсы» (learner dashboard row, ≥768px) ---
 .robbo-card-mock--dashboard {
   --robbo-card-mock-dash-img-w: 18.75rem;
-  --robbo-card-mock-dash-max-h: 14rem;
+  --robbo-card-mock-dash-min-h: calc(var(--robbo-card-mock-dash-img-w) * 9 / 16);
+  --robbo-card-mock-dash-stacked-img-max-h: 14rem;
   --robbo-card-mock-dash-pad: 1rem;
 
   align-items: stretch;
@@ -259,7 +260,7 @@
   display: flex;
   font-size: 1.125rem;
   line-height: 1.5556;
-  max-height: var(--robbo-card-mock-dash-max-h);
+  min-height: var(--robbo-card-mock-dash-min-h);
 }
 
 // The image fills the card height (as in the real card), it does not set it.
@@ -290,7 +291,6 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  max-height: var(--robbo-card-mock-dash-max-h);
   min-height: 0;
   min-width: 0;
   padding: .75rem var(--robbo-card-mock-dash-pad) var(--robbo-card-mock-dash-pad);
@@ -467,7 +467,7 @@
 
   .robbo-card-mock--dashboard {
     flex-direction: column;
-    max-height: none;
+    min-height: 0;
   }
 
   .robbo-card-mock__dash-media {
@@ -475,7 +475,7 @@
     border-radius: var(--robbo-card-mock-radius);
     flex: none;
     margin: var(--robbo-card-mock-dash-pad) var(--robbo-card-mock-dash-pad) 0;
-    max-height: var(--robbo-card-mock-dash-max-h);
+    max-height: var(--robbo-card-mock-dash-stacked-img-max-h);
   }
 
   .robbo-card-mock__dash-img {
@@ -483,7 +483,6 @@
   }
 
   .robbo-card-mock__dash-body {
-    max-height: none;
     padding-top: .5rem;
   }
 
