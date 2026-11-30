@@ -29,7 +29,8 @@
     "example.env.config.*",
     "module.config.js",
     "**/messages.{ts,js}",
-    "src/robbo-errors/**"
+    "src/robbo-errors/**",
+    "scripts/robbo-normalize-translations.js"
   ],
   "plugins": [
     "https://plugins.dprint.dev/typescript-0.95.15.wasm",
