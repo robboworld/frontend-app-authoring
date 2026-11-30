@@ -45,6 +45,8 @@ pull_translations:
 	cp $(i18n)/robbo-overrides/en.json $(i18n)/messages/robbo-custom/en.json
 	cp $(i18n)/robbo-overrides/ru.json $(i18n)/messages/robbo-custom/ru.json
 
+	node scripts/robbo-normalize-translations.js
+
 	$(intl_imports) frontend-component-ai-translations frontend-platform paragon frontend-component-footer frontend-app-course-authoring robbo-custom
 
 # This target is used by Travis.
