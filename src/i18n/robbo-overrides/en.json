@@ -292,7 +292,7 @@
   "course-authoring.schedule-section.introducing.robbo-card-preview.replace": "Drag a new image here or click to replace the current one",
   "course-authoring.schedule-section.introducing.robbo-card-preview.catalog.start": "Start: {date}",
   "course-authoring.schedule-section.introducing.robbo-card-preview.catalog.about": "About the course",
-  "course-authoring.schedule-section.introducing.robbo-card-preview.catalog.cta": "Start learning",
+  "course-authoring.schedule-section.introducing.robbo-card-preview.catalog.cta": "Enroll",
   "course-authoring.schedule-section.introducing.robbo-card-preview.dashboard.status.not-started": "Not started",
   "course-authoring.schedule-section.introducing.robbo-card-preview.dashboard.course-starts": "Course starts {startDate}",
   "course-authoring.schedule-section.introducing.robbo-card-preview.dashboard.course-ends": "Course ends {endDate}",

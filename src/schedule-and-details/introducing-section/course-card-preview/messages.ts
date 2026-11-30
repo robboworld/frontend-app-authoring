@@ -170,7 +170,7 @@ const messages = defineMessages({
   },
   catalogCta: {
     id: `${PREFIX}.catalog.cta`,
-    defaultMessage: 'Start learning',
+    defaultMessage: 'Enroll',
   },
   dashboardNotStarted: {
     id: `${PREFIX}.dashboard.status.not-started`,
