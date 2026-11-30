@@ -7,11 +7,13 @@ import {
   courseLegacyLibraryContentBlocks,
   courseLegacyLibraryContentTaskStatus,
   getEntityLinksByDownstreamContextUrl,
+  getEntityLinksSummaryByDownstreamContextUrl,
 } from './api';
 import {
   useCheckMigrateCourseLegacyLibReadyToMigrateBlocksOptions,
   useCourseLegacyLibReadyToMigrateBlocks,
   useEntityLinks,
+  useEntityLinksSummaryByDownstreamContext,
 } from './apiHooks';
 
 let axiosMock: MockAdapter;
@@ -92,6 +94,56 @@ describe('course libraries api hooks', () => {
       expect(result.current.isLoading).toBeFalsy();
     });
     expect(axiosMock.history.get[0].url).toEqual(url);
+  });
+
+  it('should treat the missing legacy blocks API of Teak (404) as nothing to migrate', async () => {
+    const courseId = 'course-v1:robbo+teak+404';
+    axiosMock.onGet(courseLegacyLibraryContentBlocks(courseId)).reply(404);
+    const { result } = renderHook(() => useCourseLegacyLibReadyToMigrateBlocks(courseId), { wrapper });
+    await waitFor(() => {
+      expect(result.current.isLoading).toBeFalsy();
+    });
+    expect(result.current.isError).toBeFalsy();
+    expect(result.current.data).toEqual([]);
+  });
+
+  it('should keep other errors of the legacy blocks API', async () => {
+    const courseId = 'course-v1:robbo+teak+500';
+    axiosMock.onGet(courseLegacyLibraryContentBlocks(courseId)).reply(500);
+    const { result } = renderHook(() => useCourseLegacyLibReadyToMigrateBlocks(courseId), { wrapper });
+    await waitFor(() => {
+      expect(result.current.isLoading).toBeFalsy();
+    });
+    expect(result.current.isError).toBeTruthy();
+  });
+
+  it.each([
+    ['empty', ''],
+    ['object', { detail: 'Not a list' }],
+    ['html', '<html></html>'],
+  ])('should give an empty links summary instead of a non-list (%s) that crashed the outline', async (kind, body) => {
+    const courseId = `course-v1:robbo+summary+${kind}`;
+    axiosMock.onGet(getEntityLinksSummaryByDownstreamContextUrl(courseId)).reply(200, body);
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    const { result } = renderHook(() => useEntityLinksSummaryByDownstreamContext(courseId), { wrapper });
+    await waitFor(() => {
+      expect(result.current.isLoading).toBeFalsy();
+    });
+    expect(result.current.data).toEqual([]);
+    expect(warn).toHaveBeenCalled();
+    warn.mockRestore();
+  });
+
+  it('should keep a links summary list as is', async () => {
+    const courseId = 'course-v1:robbo+summary+list';
+    axiosMock.onGet(getEntityLinksSummaryByDownstreamContextUrl(courseId)).reply(200, [
+      { upstream_context_key: 'lib:Robbo:1', ready_to_sync_count: 2 },
+    ]);
+    const { result } = renderHook(() => useEntityLinksSummaryByDownstreamContext(courseId), { wrapper });
+    await waitFor(() => {
+      expect(result.current.isLoading).toBeFalsy();
+    });
+    expect(result.current.data).toEqual([{ upstreamContextKey: 'lib:Robbo:1', readyToSyncCount: 2 }]);
   });
 
   it('should check tasks status', async () => {

@@ -85,6 +85,13 @@ export const getEntityLinksSummaryByDownstreamContext = async (
 ): Promise<PublishableEntityLinkSummary[]> => {
   const { data } = await getAuthenticatedHttpClient()
     .get(getEntityLinksSummaryByDownstreamContextUrl(downstreamContextKey));
+  // Robbo: the outline status bar and the library updates alert call .reduce() on this list, so anything else
+  // took the whole course outline down (online, Firefox, November 2026: «n.reduce is not a function»).
+  if (!Array.isArray(data)) {
+    // eslint-disable-next-line no-console
+    console.warn('Robbo: library links summary is not a list', typeof data, String(data).slice(0, 80));
+    return [];
+  }
   return camelCaseObject(data);
 };
 
@@ -92,10 +99,19 @@ export const getEntityLinksSummaryByDownstreamContext = async (
  * Get all legacy library blocks that ready to migrate to library v2 item bank in given course
  */
 export async function getCourseReadyToMigrateLegacyLibContentBlocks(courseId: string): Promise<UsageKeyBlock[]> {
-  const { data } = await getAuthenticatedHttpClient()
-    .get(courseLegacyLibraryContentBlocks(courseId));
+  try {
+    const { data } = await getAuthenticatedHttpClient()
+      .get(courseLegacyLibraryContentBlocks(courseId));
 
-  return camelCaseObject(data);
+    return camelCaseObject(data);
+  } catch (error) {
+    // Robbo: the Teak platform has no migrate_legacy_content_blocks API (this MFE is ahead of it), so 404 means
+    // there is nothing to migrate. Before, the course outline asked four times on every open.
+    if ((error as { response?: { status?: number; }; })?.response?.status === 404) {
+      return [];
+    }
+    throw error;
+  }
 }
 
 // istanbul ignore next
