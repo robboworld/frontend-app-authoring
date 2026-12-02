@@ -3,35 +3,40 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  * Part of the Robbo Open edX distribution. See NOTICE at repository root.
  *
- * Crop the course card image to 4:3: a fixed 4:3 frame, the picture moves and zooms under it and
- * stays visible (dimmed) around the frame. Two labelled sets of lines mark where the picture ends:
- * «Каталог» — the whole 4:3 frame; «Мои курсы» — its 16:9 middle (also home page and About page).
+ * Crop the course card image to 4:3 or 16:9: a fixed frame of the chosen proportions, the picture moves
+ * and zooms under it and stays visible (dimmed) around the frame. Two labelled sets of lines mark where
+ * the picture ends: «Каталог» — the whole frame (the catalog shows anything from 16:9 to 4:3 whole);
+ * «Мои курсы» — its 16:9 middle (the whole 16:9 frame; also home page and About page).
  * «Apply» cuts the fragment in a canvas and hands a new file to the field, which uploads it to
  * Files & Uploads and puts it into the form (the original file stays). The new file remembers its
  * original and frame (cropMetadata), so cropping it again starts from the original.
  */
 import {
-  KeyboardEvent, PointerEvent, useEffect, useRef, useState,
+  CSSProperties, KeyboardEvent, PointerEvent, useEffect, useRef, useState,
 } from 'react';
 import { useIntl } from '@edx/frontend-platform/i18n';
 import {
-  ActionRow, Alert, Button, Form, Icon, ModalDialog, StatefulButton,
+  ActionRow, Alert, Button, ButtonGroup, Form, Icon, ModalDialog, StatefulButton,
 } from '@openedx/paragon';
 import { Info } from '@openedx/paragon/icons';
 
 import { CropMetadata, readCropMetadata, writeCropMetadata } from './cropMetadata';
 import {
+  changeCropRatio,
+  CROP_RATIOS,
+  CropRatio,
   CropRect,
   cropToBlob,
   getCropFileName,
   getCropZoom,
+  getDefaultCropRatio,
   getInitialCrop,
   getMaxZoom,
   getOutputSize,
+  getRecommendedSize,
   ImageSize,
   isBelowRecommended,
   moveCrop,
-  RECOMMENDED_IMAGE,
   restoreCrop,
   zoomCrop,
 } from './utils';
@@ -44,6 +49,9 @@ interface CardImageCropperProps {
   onApply: (file: File) => Promise<void>;
 }
 
+const RATIO_CHOICES: CropRatio[] = ['4:3', '16:9'];
+// «Мои курсы» shows the 16:9 middle of the frame (its shortest card).
+const DASHBOARD_RATIO = CROP_RATIOS['16:9'];
 const KEY_STEP = 0.02;
 const KEY_STEP_LARGE = 0.1;
 const ZOOM_STEP = 1.1;
@@ -75,6 +83,7 @@ interface CropSource {
   image: HTMLImageElement;
   path: string; // URL-encoded asset path the crop is cut from
   state: SourceState;
+  ratio: CropRatio;
   crop: CropRect;
 }
 
@@ -87,21 +96,25 @@ const loadCropSource = async (imageUrl: string): Promise<CropSource> => {
     try {
       const original = await loadImage(new URL(metadata.source, imageUrl).href);
       URL.revokeObjectURL(current.image.src);
+      const ratio = metadata.ratio || '4:3';
       return {
         image: original.image,
         path: metadata.source,
         state: 'original',
-        crop: restoreCrop(metadata, sizeOf(original.image)),
+        ratio,
+        crop: restoreCrop(metadata, sizeOf(original.image), CROP_RATIOS[ratio]),
       };
     } catch {
       // the original was deleted or renamed: crop the image itself
     }
   }
+  const ratio = getDefaultCropRatio(sizeOf(current.image));
   return {
     image: current.image,
     path: new URL(imageUrl).pathname,
     state: metadata ? 'original-missing' : 'current',
-    crop: getInitialCrop(sizeOf(current.image)),
+    ratio,
+    crop: getInitialCrop(sizeOf(current.image), CROP_RATIOS[ratio]),
   };
 };
 
@@ -115,6 +128,8 @@ const CardImageCropper = ({
   const [source, setSource] = useState<CropSource | null>(null);
   const image = source?.image || null;
   const [crop, setCrop] = useState<CropRect | null>(null);
+  const [ratio, setRatio] = useState<CropRatio>('4:3');
+  const frameRatio = CROP_RATIOS[ratio];
   const [error, setError] = useState<string | null>(null);
   const [isApplying, setIsApplying] = useState(false);
 
@@ -132,6 +147,7 @@ const CardImageCropper = ({
         loaded = result;
         if (isActive) {
           setSource(result);
+          setRatio(result.ratio);
           setCrop(result.crop);
         }
       })
@@ -145,9 +161,9 @@ const CardImageCropper = ({
   }, [isOpen, imageUrl]);
 
   const size: ImageSize | null = image && { width: image.naturalWidth, height: image.naturalHeight };
-  const maxZoom = size ? getMaxZoom(size) : 1;
-  const zoom = size && crop ? getCropZoom(crop, size) : 1;
-  const output = crop && getOutputSize(crop);
+  const maxZoom = size ? getMaxZoom(size, frameRatio) : 1;
+  const zoom = size && crop ? getCropZoom(crop, size, frameRatio) : 1;
+  const output = crop && getOutputSize(crop, frameRatio);
 
   // A picture too small to zoom: say why the slider is off and where the crop can still move
   // (otherwise the dimmed picture around the frame shows it).
@@ -174,11 +190,16 @@ const CardImageCropper = ({
     const handleWheel = (event: globalThis.WheelEvent) => {
       event.preventDefault();
       const factor = event.deltaY < 0 ? ZOOM_STEP : 1 / ZOOM_STEP;
-      setCrop((current) => current && zoomCrop(current, getCropZoom(current, imageSize) * factor, imageSize));
+      setCrop((current) => current && zoomCrop(
+        current,
+        getCropZoom(current, imageSize, frameRatio) * factor,
+        imageSize,
+        frameRatio,
+      ));
     };
     viewport.addEventListener('wheel', handleWheel, { passive: false });
     return () => viewport.removeEventListener('wheel', handleWheel);
-  }, [image]);
+  }, [image, frameRatio]);
 
   const move = (dxImage: number, dyImage: number) => {
     if (size) {
@@ -187,7 +208,13 @@ const CardImageCropper = ({
   };
   const setZoom = (value: number) => {
     if (size) {
-      setCrop((current) => current && zoomCrop(current, value, size));
+      setCrop((current) => current && zoomCrop(current, value, size, frameRatio));
+    }
+  };
+  const selectRatio = (next: CropRatio) => {
+    setRatio(next);
+    if (size) {
+      setCrop((current) => current && changeCropRatio(current, size, frameRatio, CROP_RATIOS[next]));
     }
   };
   // Screen pixels → image pixels at the current zoom.
@@ -244,9 +271,9 @@ const CardImageCropper = ({
     setIsApplying(true);
     setError(null);
     try {
-      const fileName = getCropFileName(source.path);
-      const blob = await writeCropMetadata(await cropToBlob(source.image, crop, fileName), {
-        source: source.path, x: crop.x, y: crop.y, width: crop.width,
+      const fileName = getCropFileName(source.path, ratio);
+      const blob = await writeCropMetadata(await cropToBlob(source.image, crop, frameRatio, fileName), {
+        source: source.path, x: crop.x, y: crop.y, width: crop.width, ratio,
       });
       await onApply(new File([blob], fileName, { type: blob.type }));
       onClose();
@@ -261,7 +288,11 @@ const CardImageCropper = ({
     }
   };
 
-  // Image box in % of the 4:3 frame: the crop fills the frame.
+  // Image box in % of the frame: the crop fills the frame.
+  const viewportStyle = { '--robbo-card-cropper-ratio': frameRatio } as CSSProperties;
+  // «Мои курсы» band: the 16:9 middle of the frame (all of a 16:9 frame).
+  const dashboardHeight = Math.min(1, frameRatio / DASHBOARD_RATIO) * 100;
+  const dashboardStyle = { height: `${dashboardHeight}%`, top: `${(100 - dashboardHeight) / 2}%` };
   const imageStyle = size && crop ? {
     height: `${(size.height / crop.height) * 100}%`,
     left: `${(-crop.x / crop.width) * 100}%`,
@@ -286,9 +317,10 @@ const CardImageCropper = ({
           <div
             ref={viewportRef}
             className="robbo-card-cropper__viewport"
+            style={viewportStyle}
             role="group"
             tabIndex={0}
-            aria-label={intl.formatMessage(messages.cropViewportLabel)}
+            aria-label={intl.formatMessage(messages.cropViewportLabel, { ratio })}
             aria-describedby="robbo-card-cropper-help"
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
@@ -306,7 +338,11 @@ const CardImageCropper = ({
                   {intl.formatMessage(messages.cropLabelCatalog)}
                 </span>
               </div>
-              <div className="robbo-card-cropper__bounds robbo-card-cropper__bounds--dashboard" aria-hidden="true">
+              <div
+                className="robbo-card-cropper__bounds robbo-card-cropper__bounds--dashboard"
+                style={dashboardStyle}
+                aria-hidden="true"
+              >
                 <span className="robbo-card-cropper__label robbo-card-cropper__label--dashboard">
                   {intl.formatMessage(messages.cropLabelDashboard)}
                 </span>
@@ -325,6 +361,26 @@ const CardImageCropper = ({
               {intl.formatMessage(messages.cropHelp)}
             </p>
             <p className="robbo-card-cropper__text">{intl.formatMessage(messages.cropLegend)}</p>
+            <div className="robbo-card-cropper__ratio">
+              <span className="robbo-card-cropper__ratio-label" id="robbo-card-cropper-ratio-label">
+                {intl.formatMessage(messages.cropRatioLabel)}
+              </span>
+              <ButtonGroup aria-labelledby="robbo-card-cropper-ratio-label">
+                {RATIO_CHOICES.map((choice) => (
+                  <Button
+                    key={choice}
+                    size="sm"
+                    variant={choice === ratio ? 'primary' : 'outline-primary'}
+                    aria-pressed={choice === ratio}
+                    disabled={!crop || isApplying}
+                    onClick={() => selectRatio(choice)}
+                  >
+                    {choice}
+                  </Button>
+                ))}
+              </ButtonGroup>
+              <p className="robbo-card-cropper__text">{intl.formatMessage(messages.cropRatioHint)}</p>
+            </div>
             <Form.Group className="robbo-card-cropper__zoom">
               <Form.Label htmlFor="robbo-card-cropper-zoom">{intl.formatMessage(messages.cropZoom)}</Form.Label>
               <input
@@ -348,7 +404,8 @@ const CardImageCropper = ({
             {output && (
               <p className="robbo-card-cropper__text">
                 {intl.formatMessage(messages.cropResult, output)}
-                {isBelowRecommended(output) && ` ${intl.formatMessage(messages.cropResultSmall, RECOMMENDED_IMAGE)}`}
+                {isBelowRecommended(output, frameRatio)
+                  && ` ${intl.formatMessage(messages.cropResultSmall, getRecommendedSize(frameRatio))}`}
               </p>
             )}
             {error && <Alert variant="danger" className="mb-0">{error}</Alert>}
@@ -360,7 +417,7 @@ const CardImageCropper = ({
           <Button
             variant="tertiary"
             disabled={!size || isApplying}
-            onClick={() => size && setCrop(getInitialCrop(size))}
+            onClick={() => size && setCrop(getInitialCrop(size, frameRatio))}
           >
             {intl.formatMessage(messages.cropReset)}
           </Button>

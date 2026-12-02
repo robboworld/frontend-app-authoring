@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: AGPL-3.0-only
  * Part of the Robbo Open edX distribution. See NOTICE at repository root.
  *
- * Where a cropped course card image came from: the original asset path and the 4:3 frame, kept
+ * Where a cropped course card image came from: the original asset path and the 4:3 or 16:9 frame, kept
  * inside the cropped file (PNG `tEXt` chunk / JPEG `COM` segment, ASCII JSON). Re-cropping reads
  * it and starts from the original with the same frame instead of cropping the crop.
  */
@@ -11,7 +11,8 @@ export interface CropMetadata {
   source: string; // asset path of the original, URL-encoded (/asset-v1:…+type@asset+block@name.png)
   x: number;
   y: number;
-  width: number; // frame width in original pixels; height = width × 3/4
+  width: number; // frame width in original pixels; height = width / ratio
+  ratio?: '4:3' | '16:9'; // frame proportions; crops made before 16:9 existed have none and are 4:3
 }
 
 const KEY = 'robbo-card-crop';
@@ -53,7 +54,11 @@ const parseMetadata = (text: string): CropMetadata | null => {
     if (typeof data.source === 'string' && data.source && isNumber(data.x) && isNumber(data.y)
       && isNumber(data.width) && data.width > 0) {
       return {
-        source: data.source, x: data.x, y: data.y, width: data.width,
+        source: data.source,
+        x: data.x,
+        y: data.y,
+        width: data.width,
+        ratio: data.ratio === '16:9' ? '16:9' : '4:3',
       };
     }
   } catch {

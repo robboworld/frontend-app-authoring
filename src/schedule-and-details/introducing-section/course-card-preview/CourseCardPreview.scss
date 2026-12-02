@@ -195,7 +195,14 @@
   overflow: hidden;
 }
 
+// The 4:3 slot of the cover (keeps the card size); the visible picture is the frame inside it, with
+// the image's own proportions from 16:9 to 4:3 (CatalogCardMock sets them), top-aligned.
 .robbo-card-mock__catalog-media {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+}
+
+.robbo-card-mock__catalog-frame {
   aspect-ratio: 4 / 3;
   border-radius: 8px;
   box-shadow: 0 1px 3px rgba(15, 23, 42, .08);
@@ -203,7 +210,7 @@
   position: relative;
   width: 100%;
 
-  &.is-placeholder {
+  .is-placeholder > & {
     align-items: center;
     background: linear-gradient(145deg, #f8fafc 0%, #eef2f7 100%);
     box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .06);
@@ -546,9 +553,11 @@
   font-weight: var(--pgn-typography-font-weight-bold);
 }
 
-// Fixed 4:3 frame with the dimmed rest of the picture around it; the frame height also fits the
-// window so the modal does not scroll. Where the picture ends, the empty background shows.
+// Fixed 4:3 or 16:9 frame (--robbo-card-cropper-ratio, set by CardImageCropper) with the dimmed rest
+// of the picture around it; the frame height also fits the window so the modal does not scroll.
+// Where the picture ends, the empty background shows.
 .robbo-card-cropper__viewport {
+  --robbo-card-cropper-ratio: 4 / 3;
   --robbo-card-cropper-margin: 1.75rem; // dimmed surroundings, room for the «Каталог» label
   --robbo-card-cropper-catalog: #00af41; // brand green
   --robbo-card-cropper-dashboard: #fff;
@@ -565,7 +574,7 @@
   position: relative;
   touch-action: none;
   user-select: none;
-  width: min(100%, calc((100vh - 22rem) * 4 / 3 + 2 * var(--robbo-card-cropper-margin)));
+  width: min(100%, calc((100vh - 22rem) * var(--robbo-card-cropper-ratio) + 2 * var(--robbo-card-cropper-margin)));
 
   &:active {
     cursor: grabbing;
@@ -584,7 +593,7 @@
 }
 
 .robbo-card-cropper__frame {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: var(--robbo-card-cropper-ratio);
   position: relative;
   width: 100%;
 }
@@ -602,7 +611,7 @@
   position: absolute;
 }
 
-// «Каталог»: the whole 4:3 frame.
+// «Каталог»: the whole frame.
 .robbo-card-cropper__bounds--catalog {
   border: var(--robbo-card-cropper-line) solid var(--robbo-card-cropper-catalog);
   // Dark hairline inside so the green line stays visible on green pictures.
@@ -610,7 +619,8 @@
   inset: calc(-1 * var(--robbo-card-cropper-line));
 }
 
-// «Мои курсы»: the 16:9 middle of the frame (the shortest dashboard card; home and About pages).
+// «Мои курсы»: the 16:9 middle of the frame (the shortest dashboard card; home and About pages);
+// CardImageCropper sets height and top: 75% / 12.5% of a 4:3 frame, all of a 16:9 one.
 .robbo-card-cropper__bounds--dashboard {
   border-block: var(--robbo-card-cropper-line) solid var(--robbo-card-cropper-dashboard);
   box-shadow:
@@ -618,9 +628,7 @@
     0 1px 0 rgba(15, 23, 42, .55),
     inset 0 1px 0 rgba(15, 23, 42, .55),
     inset 0 -1px 0 rgba(15, 23, 42, .55);
-  height: 75%;
   inset-inline: 0;
-  top: 12.5%;
 }
 
 .robbo-card-cropper__label {
@@ -649,6 +657,24 @@
   color: #383838;
   right: .35rem;
   top: .35rem;
+}
+
+// «Пропорции кадра»: 4:3 / 16:9.
+.robbo-card-cropper__ratio {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem .75rem;
+
+  .robbo-card-cropper__text {
+    flex: 1 0 100%;
+  }
+}
+
+.robbo-card-cropper__ratio-label {
+  color: var(--pgn-color-gray-900);
+  font-size: .875rem;
+  font-weight: var(--pgn-typography-font-weight-bold);
 }
 
 .robbo-card-cropper__zoom {

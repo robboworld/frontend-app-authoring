@@ -37,12 +37,12 @@ const messages = defineMessages({
     defaultMessage: '{place}: open on the site in a new tab',
   },
   imageEmpty: {
-    id: `${PREFIX}.image.empty`,
-    defaultMessage: 'Your course has no image yet. Upload a 4:3 picture, at least 1200×900 px, JPEG or PNG.',
+    id: `${PREFIX}.image.empty.v2`,
+    defaultMessage: 'Your course has no image yet. Upload a 4:3 picture (at least 1200×900 px) or a 16:9 one (at least 1600×900 px), JPEG or PNG.',
   },
   imageHelp: {
-    id: `${PREFIX}.image.help`,
-    defaultMessage: 'A 4:3 image of at least 1200×900 px (JPEG or PNG) fits best. Keep text, faces and logos closer to the center: the edges of the picture may be cropped in the cards.',
+    id: `${PREFIX}.image.help.v2`,
+    defaultMessage: 'A 4:3 image of at least 1200×900 px or a 16:9 one of at least 1600×900 px (JPEG or PNG) fits best. Keep text, faces and logos closer to the center: the edges of the picture may be cropped in the cards.',
   },
   imageSize: {
     id: `${PREFIX}.image.size`,
@@ -52,9 +52,9 @@ const messages = defineMessages({
     id: `${PREFIX}.image.too-small`,
     defaultMessage: 'Smaller than the recommended {width}×{height} px: it may look blurry on high-resolution screens.',
   },
-  imageNotFourThree: {
-    id: `${PREFIX}.image.not-4-3`,
-    defaultMessage: 'Not 4:3: part of the picture will be cropped in the catalog.',
+  imageOutsideCatalogRatio: {
+    id: `${PREFIX}.image.not-catalog-ratio`,
+    defaultMessage: 'Proportions outside 4:3 to 16:9: part of the picture will be cropped in the catalog.',
   },
   safeZoneToggle: {
     id: `${PREFIX}.safe-zone.toggle`,
@@ -65,12 +65,12 @@ const messages = defineMessages({
     defaultMessage: 'Inside the dashed frame is what both the catalog and My courses show. Outside it the picture may be cropped.',
   },
   safeZoneNone: {
-    id: `${PREFIX}.safe-zone.none`,
-    defaultMessage: 'No part of this picture is shown in both cards. Choose an image closer to 4:3.',
+    id: `${PREFIX}.safe-zone.none.v2`,
+    defaultMessage: 'No part of this picture is shown in both cards. Choose an image closer to 4:3 or 16:9.',
   },
   cropButton: {
-    id: `${PREFIX}.crop.button`,
-    defaultMessage: 'Crop to 4:3',
+    id: `${PREFIX}.crop.button.v2`,
+    defaultMessage: 'Crop',
   },
   cropTitle: {
     id: `${PREFIX}.crop.title`,
@@ -89,8 +89,16 @@ const messages = defineMessages({
     defaultMessage: 'The original of this crop is no longer in Files & Uploads, so the current picture is cropped.',
   },
   cropViewportLabel: {
-    id: `${PREFIX}.crop.viewport`,
-    defaultMessage: '4:3 frame for the course card',
+    id: `${PREFIX}.crop.viewport.ratio`,
+    defaultMessage: '{ratio} frame for the course card',
+  },
+  cropRatioLabel: {
+    id: `${PREFIX}.crop.ratio.label`,
+    defaultMessage: 'Frame proportions',
+  },
+  cropRatioHint: {
+    id: `${PREFIX}.crop.ratio.hint`,
+    defaultMessage: '4:3 fills the whole image space in the catalog card. 16:9 is lower there (the card keeps its size) and is shown whole in My courses.',
   },
   cropLegend: {
     id: `${PREFIX}.crop.legend`,
