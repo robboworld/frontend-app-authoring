@@ -25,6 +25,7 @@ import ExportModalError from './export-modal-error/ExportModalError';
 import ExportFooter from './export-footer/ExportFooter';
 import ExportStepper from './export-stepper/ExportStepper';
 import { useCourseExportContext } from './CourseExportContext';
+import { getSiteName } from '@src/generic/utils';
 
 const CourseExportPage = () => {
   const intl = useIntl();
@@ -69,7 +70,7 @@ const CourseExportPage = () => {
           {intl.formatMessage(messages.pageTitle, {
             headingTitle: intl.formatMessage(messages.headingTitle),
             courseName: courseDetails?.name,
-            siteName: process.env.SITE_NAME,
+            siteName: getSiteName(),
           })}
         </title>
       </Helmet>

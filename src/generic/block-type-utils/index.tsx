@@ -8,10 +8,19 @@ import {
   COMPONENT_TYPE_STYLE_COLOR_MAP,
 } from './constants';
 
+import type { IntlShape } from '@edx/frontend-platform/i18n';
+import { getComponentTypeLabel } from '@src/course-unit/add-component/messages';
+import { courseBlockNameMessages } from '@src/constants/messages';
 import messages from './messages';
 
 export function getItemIcon(blockType: string): React.ComponentType {
   return STRUCTURAL_TYPE_ICONS[blockType] ?? COMPONENT_TYPE_ICON_MAP[blockType] ?? Article;
+}
+
+/** Robbo: a readable block type for screen readers — «Раздел», «Блок», «Текст», «Задание», not «chapter» or «html». */
+export function getBlockTypeLabel(intl: IntlShape, blockType: string): string {
+  const structural = courseBlockNameMessages[blockType as keyof typeof courseBlockNameMessages];
+  return structural ? intl.formatMessage(structural) : getComponentTypeLabel(intl, blockType, blockType);
 }
 
 export function getComponentStyleColor(blockType: string): string {
@@ -34,7 +43,7 @@ export const ComponentIcon = ({
   <div className={`rounded p-1 d-inline-flex ${getComponentStyleColor(blockType)} ${className}`}>
     <Icon
       src={getItemIcon(blockType)}
-      screenReaderText={blockType}
+      screenReaderText={iconTitle}
       title={iconTitle}
       size="sm"
     />
@@ -70,7 +79,8 @@ export const ComponentCountSnippet = ({ componentData }: ComponentCountSnippetPr
         <ComponentIcon
           key={blockType}
           blockType={blockType}
-          iconTitle={blockType}
+          // Robbo: «Текст», «Задание» for screen readers instead of the block type «html», «problem».
+          iconTitle={getBlockTypeLabel(intl, blockType)}
           text={componentData[blockType].toString()}
           className="px-2 mr-2"
         />

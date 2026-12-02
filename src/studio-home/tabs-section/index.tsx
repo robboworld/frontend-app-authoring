@@ -1,7 +1,6 @@
 import { useMemo, useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import {
-  Stack,
   Tab,
   Tabs,
 } from '@openedx/paragon';
@@ -76,11 +75,8 @@ const TabsSection = ({
         <Tab
           key={TABS_LIST.libraries}
           eventKey={TABS_LIST.libraries}
-          title={
-            <Stack gap={2} direction="horizontal">
-              {intl.formatMessage(messages.librariesTabTitle)}
-            </Stack>
-          }
+          // Robbo: a plain string, so the tab (and its copy in the «Ещё...» menu) has an accessible name.
+          title={intl.formatMessage(messages.librariesTabTitle)}
         >
           <div>
             <WelcomeLibrariesV2Alert />
@@ -120,6 +116,7 @@ const TabsSection = ({
       variant="tabs"
       activeKey={tabKey}
       onSelect={handleSelectTab}
+      moreTabText={intl.formatMessage(messages.robboMoreTabs)}
     >
       {visibleTabs}
     </Tabs>

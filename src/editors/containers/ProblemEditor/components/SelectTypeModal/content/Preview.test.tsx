@@ -45,7 +45,8 @@ describe('Preview', () => {
     renderWithIntl(<Preview problemType="multiplechoiceresponse" />);
 
     // Check that the title is rendered correctly
-    expect(screen.getByText('Single select problem')).toBeInTheDocument();
+    // Robbo: the type name alone («Выбор одного ответа», not «… задача»).
+    expect(screen.getByText('Single select')).toBeInTheDocument();
 
     // Check that the description is rendered correctly
     expect(screen.getByText('Learners must select the correct answer from a list of possible options.'))

@@ -5,6 +5,7 @@ import { useIntl } from '@edx/frontend-platform/i18n';
 import { LoadingSpinner } from '../../../../generic/Loading';
 import LibrariesV2OrderFilterMenu from './libraries-v2-order-filter-menu';
 import messages from '../../messages';
+import searchMessages from '@src/studio-home/tabs-section/courses-tab/courses-filters/messages';
 
 export interface LibrariesV2FiltersProps {
   isPending?: boolean;
@@ -92,6 +93,12 @@ const LibrariesV2Filters: React.FC<LibrariesV2FiltersProps> = ({
           value={search}
           className="mr-4"
           placeholder={intl.formatMessage(messages.librariesV2TabLibrarySearchPlaceholder)}
+          // Robbo: Paragon's defaults are English («submit search»).
+          screenReaderText={{
+            label: intl.formatMessage(searchMessages.robboSearchLabel),
+            submitButton: intl.formatMessage(searchMessages.robboSearchSubmit),
+            clearButton: intl.formatMessage(searchMessages.robboSearchClear),
+          }}
         />
         {isPending && (
           <span className="search-field-loading">

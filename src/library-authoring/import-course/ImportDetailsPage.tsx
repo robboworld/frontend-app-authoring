@@ -32,6 +32,7 @@ import { SummaryCard } from './stepper/SummaryCard';
 import { HelpSidebar } from './HelpSidebar';
 import { useLibraryContext } from '../common/context/LibraryContext';
 import { useMigrationBlocksInfo } from '../data/apiHooks';
+import { getSiteName } from '@src/generic/utils';
 
 const ImportDetailsContent = () => {
   const intl = useIntl();
@@ -233,7 +234,7 @@ const ImportDetailsContent = () => {
         <Helmet>
           <title>
             {libraryData?.title || ''} | {intl.formatMessage(messages.importSuccessfulAlertTitle)} |{' '}
-            {process.env.SITE_NAME}
+            {getSiteName()}
           </title>
         </Helmet>
         <Alert
@@ -292,7 +293,7 @@ const ImportDetailsContent = () => {
       <Stack gap={3}>
         <Helmet>
           <title>
-            {libraryData?.title || ''} | {intl.formatMessage(messages.importFailedAlertTitle)} | {process.env.SITE_NAME}
+            {libraryData?.title || ''} | {intl.formatMessage(messages.importFailedAlertTitle)} | {getSiteName()}
           </title>
         </Helmet>
         <Alert
@@ -338,7 +339,7 @@ const ImportDetailsContent = () => {
         <Helmet>
           <title>
             {libraryData?.title || ''} | {intl.formatMessage(messages.importPartialAlertTitle)} |{' '}
-            {process.env.SITE_NAME}
+            {getSiteName()}
           </title>
         </Helmet>
         <Alert
@@ -471,7 +472,7 @@ export const ImportDetailsPage = () => {
   return (
     <div className="d-flex">
       <Helmet>
-        <title>{libraryData?.title || ''} | {process.env.SITE_NAME}</title>
+        <title>{libraryData?.title || ''} | {getSiteName()}</title>
       </Helmet>
       <div className="flex-grow-1">
         <Header

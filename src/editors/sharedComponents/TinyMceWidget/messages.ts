@@ -51,6 +51,33 @@ const messages = defineMessages({
       '{failed, plural, one {# image} other {# images}} could not be uploaded to Files and stayed inside the component.',
     description: 'Toast after save when some inline base64 images could not be uploaded to course Files',
   },
+  // Robbo: TinyMCE ships without a Russian language pack here; the block format list and the «Label» button
+  // are ours to name (a full TinyMCE translation is a separate task).
+  robboBlockFormatHeading: {
+    id: 'robbo.tinymce.block-format.heading',
+    defaultMessage: 'Heading {level}',
+  },
+  robboBlockFormatDiv: {
+    id: 'robbo.tinymce.block-format.div',
+    defaultMessage: 'Block (div)',
+  },
+  robboBlockFormatParagraph: {
+    id: 'robbo.tinymce.block-format.paragraph',
+    defaultMessage: 'Paragraph',
+  },
+  robboBlockFormatPreformatted: {
+    id: 'robbo.tinymce.block-format.preformatted',
+    defaultMessage: 'Preformatted',
+  },
+  robboLabelButtonText: {
+    id: 'robbo.tinymce.label-button.text',
+    defaultMessage: 'Label',
+    description: 'Problem editor toolbar button that marks text as the question label',
+  },
+  robboLabelButtonTooltip: {
+    id: 'robbo.tinymce.label-button.tooltip',
+    defaultMessage: 'Apply a "Question" label to specific text, recognized by screen readers. Recommended to improve accessibility.',
+  },
 });
 
 export default messages;

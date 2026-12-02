@@ -160,7 +160,7 @@ const StatusBar = ({ courseUnit }: { courseUnit: any; }) => {
 const CourseUnit = () => {
   const intl = useIntl();
   const { blockId } = useParams();
-  const { courseId } = useCourseAuthoringContext();
+  const { courseId, courseDetails } = useCourseAuthoringContext();
   const urls = useHelpUrls(['syncLibraryUpdates']);
 
   if (courseId === undefined) {
@@ -214,8 +214,9 @@ const CourseUnit = () => {
   const readOnly = !!courseUnit.readOnly;
 
   useEffect(() => {
-    document.title = getPageHeadTitle('', unitTitle);
-  }, [unitTitle]);
+    // Robbo: «Блок | Курс | РОББО», like the outline page.
+    document.title = getPageHeadTitle(courseDetails?.name ?? '', unitTitle);
+  }, [unitTitle, courseDetails?.name]);
 
   useScrollToLastPosition();
 

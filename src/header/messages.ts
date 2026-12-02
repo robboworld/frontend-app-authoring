@@ -204,6 +204,11 @@ const messages = defineMessages({
     defaultMessage: 'Go to LMS',
     description: 'Accessible name of the LMS header pill',
   },
+  robboMobileMenu: {
+    id: 'robbo.header.mobile-menu',
+    defaultMessage: 'Menu',
+    description: 'Robbo: label of the menu button in the Studio header on narrow screens (the package hard-codes «Menu»)',
+  },
 });
 
 export default messages;

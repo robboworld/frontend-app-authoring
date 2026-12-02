@@ -1,0 +1,280 @@
+// Copyright (C) 2026 Robbo <https://robbo.ru>
+// SPDX-License-Identifier: AGPL-3.0-only
+// Part of the Robbo Open edX MFE overrides. See NOTICE at repository root.
+//
+// Studio on narrow screens. Upstream pages are built for desktop: Paragon <Layout> keeps the help column
+// at 3/12 on phones, the outline and unit sidebars are fixed at 440–512 px, the unit page has
+// `min-width: 900px`. One file on purpose: these are layout corrections only, so upstream components stay
+// untouched and merges stay cheap. `!important` below only beats Bootstrap utility classes
+// (`ml-auto`, `flex-shrink-0`, `align-items-start`, `d-inline-flex`) and the inline width of `.resizable`.
+
+$robbo-studio-phone-max: 767.98px;
+
+// Outline cards at every width: a long title is cut with «…» instead of stretching the page
+// (upstream nests `.truncate-1-line` under the title button, but the title span is its sibling).
+.item-card-header {
+  > .pgn__hstack {
+    flex: 1 1 10rem;
+    min-width: 0;
+
+    > .pgn__hstack {
+      min-width: 0;
+    }
+  }
+
+  .truncate-1-line {
+    display: -webkit-box; // stylelint-disable-line value-no-vendor-prefix
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+    -webkit-box-orient: vertical; // stylelint-disable-line property-no-vendor-prefix
+    overflow: hidden;
+    overflow-wrap: anywhere;
+  }
+}
+
+// Unit page breadcrumbs: a long section or subsection title is cut with «…» too (it stretched the page
+// to 2600 px on a 1280 px screen).
+.sub-header-breadcrumbs {
+  ol {
+    flex-wrap: wrap;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  li {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .pgn__dropdown {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .dropdown-toggle {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    .pgn__icon {
+      display: inline-flex;
+      vertical-align: middle;
+    }
+  }
+}
+
+// Outline: the drag handle must take touches (tablets), not scroll the page; the hover-only pencil is
+// shown on touch screens, where there is no hover.
+.extend-margin + .btn-icon {
+  touch-action: none;
+}
+
+@media (hover: none) {
+  .item-card-header .item-card-button-icon {
+    opacity: 1;
+  }
+}
+
+// Studio home tabs: «Ещё...» overlaps the tab strip border like the other tabs (Paragon resets its
+// margin), so the underline is one line, not a 2 px step.
+.pgn__tabs.studio-home-tabs .pgn__tab_more.nav-link {
+  margin-bottom: -2px;
+}
+
+// Course team: a long email wraps inside the member card.
+.course-team-member .pgn__mailtolink {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: $robbo-studio-phone-max) {
+  // Paragon <Layout> 9/3: the help column goes under the main one.
+  .row > .col-9:first-child,
+  .row > .col-9 + .col-3,
+  .row > .col-sm-9,
+  .row > .col-sm-9 + .col-sm-3 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .row > .col-9 + .col-3,
+  .row > .col-sm-9 + .col-sm-3 {
+    margin-top: 1.5rem;
+  }
+
+  // Page header: title above the actions, buttons wrap.
+  .sub-header {
+    flex-wrap: wrap;
+
+    .sub-header-actions,
+    .header-navigations {
+      margin-left: 0 !important;
+      flex-shrink: 1 !important;
+      min-width: 0;
+      max-width: 100%;
+      align-self: flex-start;
+    }
+
+    .pgn__hstack {
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      white-space: normal;
+    }
+  }
+
+  .sub-header-breadcrumbs nav,
+  .unit-header-status-bar .pgn__hstack {
+    flex-wrap: wrap;
+  }
+
+  // Outline and unit page: the sidebar («Сведения», «Информация о блоке») goes under the content.
+  .course-outline-container,
+  .course-unit-container {
+    > .d-flex.align-items-start {
+      flex-direction: column;
+      align-items: stretch !important;
+    }
+
+    .sidebar {
+      position: static;
+      height: auto;
+      max-height: none;
+      margin-left: 0;
+      margin-top: 1.5rem;
+
+      .sidebar-content {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      .resizable {
+        width: 100% !important;
+      }
+    }
+  }
+
+  .course-unit {
+    min-width: 0;
+  }
+
+  .sequence-container {
+    display: flex !important;
+    max-width: 100%;
+  }
+
+  .sequence-navigation {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .xblock-container-iframe {
+    max-width: 100%;
+  }
+
+  // Outline cards: title and «⋮» on the first line, status under them, children at the full card width.
+  // The drag handle (a 44 px column at every nesting level) and the pencil are hidden: reorder and
+  // rename from the «⋮» menu («Переместить вверх / вниз», «Переименовать» — CardHeader.tsx).
+  .extend-margin + .btn-icon {
+    display: none;
+  }
+
+  .item-card-header {
+    flex-wrap: wrap;
+    row-gap: .5rem;
+
+    > .pgn__hstack {
+      flex: 1 0 calc(100% - 3rem);
+    }
+
+    > .ml-auto.d-flex {
+      display: contents !important;
+
+      > :not(.pgn__dropdown) {
+        order: 2;
+        max-width: 100%;
+      }
+    }
+
+    .item-card-button-icon {
+      display: none;
+    }
+
+    .pgn__dropdown {
+      order: 1;
+    }
+  }
+
+  .extend-margin .item-children {
+    margin-right: 0;
+  }
+
+  .item-children > .pgn__hstack {
+    flex-wrap: wrap;
+  }
+
+  // Settings pages: section title above its subtitle, «Организация / Номер курса / Запуск курса» in a column.
+  .section-sub-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .basic-section .basic-info-list {
+    flex-direction: column;
+    gap: .75rem;
+  }
+
+  .introduction-video iframe {
+    max-width: 100%;
+  }
+
+  // Studio home, «Курсы» and «Библиотеки»: search on its own line at full width, filters under it, all
+  // on the left edge of «Показано N из M» (the toggles' own padding pushed their text 16 px right).
+  .courses-tab-container {
+    > .d-flex.flex-row {
+      flex-wrap: wrap;
+      gap: .5rem;
+
+      > .d-flex,
+      > .pgn__hstack {
+        flex-wrap: wrap;
+        gap: .5rem;
+        width: 100%;
+      }
+    }
+
+    .d-flex:has(> .d-flex.flex-row > .pgn__searchfield) {
+      flex-wrap: wrap;
+      gap: .5rem;
+      width: 100%;
+    }
+
+    .d-flex.flex-row:has(> .pgn__searchfield) {
+      flex: 1 0 100%;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+
+    .pgn__searchfield.mr-4 {
+      flex: 1 0 100%;
+      margin-right: 0 !important;
+    }
+
+    .dropdown-toggle-menu-items {
+      padding-left: 0;
+    }
+  }
+
+  .course-team-member {
+    flex-wrap: wrap;
+  }
+
+  // «Экспорт курса»: the 5/2/5 footer columns («Данные, экспортированные…» / «…не экспортированные…»).
+  .export footer .row > [class*="col-"] {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}

@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { StudioHeader } from '@edx/frontend-component-header';
 import { getConfig } from '@edx/frontend-platform';
 import { getAuthenticatedUser } from '@edx/frontend-platform/auth';
@@ -99,6 +99,31 @@ const Header = ({
 
   // Robbo buttons before the user menu of the package header (RobboHeaderExtras.tsx).
   const stackShellRef = useRef<HTMLDivElement>(null);
+
+  // Robbo: the package's Studio header writes the narrow-screen menu button label as the literal «Menu»
+  // (no prop or plugin slot). Relabel that text node in the site language whenever the button is rendered.
+  const mobileMenuLabel = intl.formatMessage(messages.robboMobileMenu);
+  useEffect(() => {
+    const shell = stackShellRef.current;
+    if (!shell) {
+      return undefined;
+    }
+    const relabel = () => {
+      shell.querySelectorAll('[data-testid="mobile-menu-button"]').forEach((button) => {
+        button.childNodes.forEach((node) => {
+          if (node.nodeType === Node.TEXT_NODE && node.nodeValue === 'Menu') {
+            // eslint-disable-next-line no-param-reassign
+            node.nodeValue = mobileMenuLabel;
+          }
+        });
+      });
+    };
+    relabel();
+    // childList only: changing the text node does not trigger the observer again.
+    const observer = new MutationObserver(relabel);
+    observer.observe(shell, { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [mobileMenuLabel]);
 
   const getOutlineLink = () => {
     if (isLibrary) {

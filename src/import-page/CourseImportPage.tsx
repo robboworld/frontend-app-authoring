@@ -20,6 +20,7 @@ import ImportSidebar from './import-sidebar/ImportSidebar';
 import FileSection from './file-section/FileSection';
 import messages from './messages';
 import { useCourseImportContext } from './CourseImportContext';
+import { getSiteName } from '@src/generic/utils';
 
 const CourseImportPage = () => {
   const intl = useIntl();
@@ -59,7 +60,7 @@ const CourseImportPage = () => {
           {intl.formatMessage(messages.pageTitle, {
             headingTitle: intl.formatMessage(messages.headingTitle),
             courseName: courseDetails?.name,
-            siteName: process.env.SITE_NAME,
+            siteName: getSiteName(),
           })}
         </title>
       </Helmet>
