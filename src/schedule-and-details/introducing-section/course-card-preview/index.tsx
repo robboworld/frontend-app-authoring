@@ -7,8 +7,8 @@
  * built from the form values (unsaved too), plus links to the real pages in preview mode
  * (LMS `robbo_course_card_preview` checks access). The image stays replaceable below.
  * The safe zone switch marks the part of the image both cards show; the size line compares the
- * image with the recommended 4:3, 1200×900; «Crop to 4:3» opens CardImageCropper (also right
- * after a dropzone upload that is not 4:3).
+ * image with the recommended 1200×900 (4:3) or 1600×900 (16:9); «Crop» opens CardImageCropper (also
+ * right after a dropzone upload the catalog would crop, i.e. outside 16:9…4:3).
  */
 import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
@@ -24,11 +24,12 @@ import DashboardCardMock from './DashboardCardMock';
 import { getPreviewPageUrl, PreviewTarget, useCardPreviewData } from './data';
 import { SafeZone } from './SafeZoneOverlay';
 import {
+  fitsCatalogFrame,
+  getCatalogFrameRatio,
+  getRecommendedSize,
   getSafeZone,
   ImageSize,
   isBelowRecommended,
-  isCatalogRatio,
-  RECOMMENDED_IMAGE,
 } from './utils';
 import messages from './messages';
 
@@ -82,7 +83,7 @@ const CourseCardImagePreview = ({
     : null;
   const [isCropOpen, setIsCropOpen] = useState(false);
 
-  // Offer the crop right after a dropzone upload whose image is not 4:3 (not on page load or undo).
+  // Offer the crop right after a dropzone upload the catalog would crop (not on page load or undo).
   const lastUploadCount = useRef(uploadCount);
   const cropAfterUpload = useRef(false);
   useEffect(() => {
@@ -94,15 +95,16 @@ const CourseCardImagePreview = ({
   useEffect(() => {
     if (cropAfterUpload.current && imageSize) {
       cropAfterUpload.current = false;
-      if (uploadImage && !isCatalogRatio(imageSize)) {
+      if (uploadImage && !fitsCatalogFrame(imageSize)) {
         setIsCropOpen(true);
       }
     }
   }, [imageSize]);
 
   const imageWarnings = imageSize ? [
-    isBelowRecommended(imageSize) && intl.formatMessage(messages.imageTooSmall, RECOMMENDED_IMAGE),
-    !isCatalogRatio(imageSize) && intl.formatMessage(messages.imageNotFourThree),
+    isBelowRecommended(imageSize)
+      && intl.formatMessage(messages.imageTooSmall, getRecommendedSize(getCatalogFrameRatio(imageSize))),
+    !fitsCatalogFrame(imageSize) && intl.formatMessage(messages.imageOutsideCatalogRatio),
   ].filter(Boolean) : [];
 
   const renderHead = (target: PreviewTarget, place: string) => (
@@ -184,6 +186,7 @@ const CourseCardImagePreview = ({
         {renderHead('catalog', intl.formatMessage(messages.catalogTitle))}
         <CatalogCardMock
           imageUrl={imageUrl}
+          imageSize={imageSize}
           title={title}
           startDate={startDate}
           advertisedStart={lmsData?.catalog.advertisedStart}
