@@ -1,0 +1,74 @@
+// Copyright (C) 2026 Robbo <https://robbo.ru>
+// SPDX-License-Identifier: AGPL-3.0-only
+// Part of the Robbo Open edX MFE overrides. See NOTICE at repository root.
+//
+// TinyMCE editors in Studio: the oxide skin paints its dialogs and menus in its own blue (#207ab7) —
+// the main dialog button («Сохранить», «Закрыть»), the active dialog tab, focused fields, checkboxes,
+// links, the slider. Brand green instead. Dialogs and menus live in `.tox-tinymce-aux` under <body>, so
+// this is global; `body .tox` outranks the skin's `.tox …` rules whichever stylesheet loads last.
+// Secondary («Отмена») and icon-only buttons keep the skin's grey; the table size picker (Таблица →
+// Таблица) keeps its blue cells on purpose (owner's choice, 2026-12-02).
+
+$robbo-tinymce-green: #00AF41; // brand primary
+$robbo-tinymce-green-dark: mix(#000000, $robbo-tinymce-green, 28%); // hover, focus, text on white
+$robbo-tinymce-green-darker: mix(#000000, $robbo-tinymce-green, 38%); // pressed
+
+body .tox {
+  .tox-button:not(.tox-button--secondary, .tox-button--naked) {
+    background-color: $robbo-tinymce-green;
+    border-color: $robbo-tinymce-green;
+
+    &:hover:not(:disabled),
+    &:focus:not(:disabled) {
+      background-color: $robbo-tinymce-green-dark;
+      border-color: $robbo-tinymce-green-dark;
+    }
+
+    &:active:not(:disabled) {
+      background-color: $robbo-tinymce-green-darker;
+      border-color: $robbo-tinymce-green-darker;
+    }
+
+    &[disabled] {
+      background-color: $robbo-tinymce-green;
+      border-color: $robbo-tinymce-green;
+    }
+  }
+
+  .tox-dialog__body-nav-item--active {
+    border-bottom-color: $robbo-tinymce-green;
+    color: $robbo-tinymce-green-dark;
+  }
+
+  .tox-dialog__body-nav-item:focus {
+    background-color: #00AF411A;
+  }
+
+  .tox-dialog__body-content a,
+  .tox-naked-btn {
+    color: $robbo-tinymce-green-dark;
+  }
+
+  .tox-textfield:focus,
+  .tox-textarea:focus,
+  .tox-listboxfield .tox-listbox--select:focus,
+  .tox-selectfield select:focus,
+  .tox-color-input span:focus:not([aria-disabled="true"]),
+  .tox-color-input span:hover:not([aria-disabled="true"]) {
+    border-color: $robbo-tinymce-green;
+  }
+
+  .tox-checkbox__icons .tox-checkbox-icon__checked svg,
+  .tox-checkbox__icons .tox-checkbox-icon__indeterminate svg {
+    fill: $robbo-tinymce-green;
+  }
+
+  input.tox-checkbox__input:focus + .tox-checkbox__icons {
+    box-shadow: inset 0 0 0 1px $robbo-tinymce-green;
+  }
+
+  .tox-slider__handle {
+    background-color: $robbo-tinymce-green;
+    border-color: $robbo-tinymce-green-dark;
+  }
+}
