@@ -14,8 +14,10 @@ const UnitIcon: FC<Props> = ({ type }) => {
   const intl = useIntl();
   const icon = UNIT_TYPE_ICONS_MAP[type] || BookOpenIcon;
 
-  // Robbo: «Задание», «Текст» for screen readers instead of the raw type «problem», «html».
-  return <Icon src={icon} screenReaderText={getBlockTypeLabel(intl, type)} />;
+  // Robbo: «Задание», «Видео» for screen readers instead of the raw type «problem», «video»; a unit of
+  // mixed content («other», «multiple») or a locked one is just «Блок».
+  const labelType = ['other', 'multiple', 'lock'].includes(type) ? 'vertical' : type;
+  return <Icon src={icon} screenReaderText={getBlockTypeLabel(intl, labelType)} />;
 };
 
 export default UnitIcon;

@@ -78,6 +78,51 @@ $robbo-studio-phone-max: 767.98px;
   }
 }
 
+// Page header (unit page: «Информация о блоке», «Добавить», «Предварительный просмотр | Открыть на
+// сайте»): when the buttons do not fit next to the title they wrap (right-aligned) instead of running
+// past the right edge (it overflowed by 35 px at 1024 px). The two halves of a button group keep one height.
+.sub-header {
+  flex-wrap: wrap;
+  row-gap: .75rem;
+
+  .sub-header-actions,
+  .header-navigations {
+    flex-shrink: 1 !important;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .header-navigations > .pgn__hstack {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: .5rem;
+  }
+
+  .btn-group {
+    align-items: stretch;
+
+    > .btn {
+      align-self: stretch;
+      height: auto;
+      margin-block: 0;
+    }
+  }
+}
+
+// Unit page, unit tabs: «Новый блок» and «Вставить как новый блок» (shown with a unit in the
+// clipboard) keep their text width instead of shrinking to 200 px with the text running over the
+// neighbours; when the row no longer fits, the tabs switch to their dropdown as upstream intends.
+.sequence-navigation .sequence-navigation-tabs-action-btn {
+  flex: 0 0 auto;
+}
+
+// While the tabs are swapped for the dropdown, upstream keeps the row laid out but hidden
+// (position: absolute, visibility: hidden) to measure it; clip it so it does not widen the page.
+.sequence-navigation .sequence-navigation-tabs-container:has(> .sequence-navigation-tabs[style*="hidden"]) {
+  overflow: hidden;
+  position: relative;
+}
+
 // Studio home tabs: «Ещё...» overlaps the tab strip border like the other tabs (Paragon resets its
 // margin), so the underline is one line, not a 2 px step.
 .pgn__tabs.studio-home-tabs .pgn__tab_more.nav-link {
@@ -104,21 +149,18 @@ $robbo-studio-phone-max: 767.98px;
     margin-top: 1.5rem;
   }
 
-  // Page header: title above the actions, buttons wrap.
+  // Page header: title above the actions, buttons wrap from the left edge.
   .sub-header {
-    flex-wrap: wrap;
-
     .sub-header-actions,
     .header-navigations {
       margin-left: 0 !important;
-      flex-shrink: 1 !important;
-      min-width: 0;
-      max-width: 100%;
       align-self: flex-start;
     }
 
-    .pgn__hstack {
+    .pgn__hstack,
+    .header-navigations > .pgn__hstack {
       flex-wrap: wrap;
+      justify-content: flex-start;
     }
 
     .btn {
@@ -166,9 +208,9 @@ $robbo-studio-phone-max: 767.98px;
     max-width: 100%;
   }
 
+  // No overflow here: it would clip the «1 из N» dropdown menu (the hidden tab row is clipped above).
   .sequence-navigation {
     max-width: 100%;
-    overflow-x: auto;
   }
 
   .xblock-container-iframe {
