@@ -332,7 +332,7 @@ const CardHeader = ({
               data-testid={`${namePrefix}-card-header__menu-button`}
               as={IconButton}
               src={MoveVertIcon}
-              alt={`${namePrefix}-card-header__menu`}
+              alt={intl.formatMessage(messages.robboItemMenuAlt, { kind: namePrefix })}
               iconAs={Icon}
             />
             <Dropdown.Menu>
@@ -347,6 +347,16 @@ const CardHeader = ({
                   {intl.formatMessage(messages.menuProctoringLinkText)}
                 </Dropdown.Item>
               )}
+              {/* Robbo: phones have no hover, so the pencil next to the title is hidden there
+                  (robbo-studio-mobile.scss) — rename from the menu instead. */}
+              <Dropdown.Item
+                className="d-md-none"
+                data-testid={`${namePrefix}-card-header__menu-rename-button`}
+                disabled={editMutation.isPending}
+                onClick={onEditClick}
+              >
+                {intl.formatMessage(messages.altButtonRename)}
+              </Dropdown.Item>
               <Dropdown.Item
                 data-testid={`${namePrefix}-card-header__menu-publish-button`}
                 disabled={isDisabledPublish}

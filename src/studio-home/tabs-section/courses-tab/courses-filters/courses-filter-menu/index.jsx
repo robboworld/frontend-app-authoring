@@ -31,7 +31,6 @@ const CoursesFilterMenu = ({
   return (
     <Dropdown id={`dropdown-toggle-${idProp}`}>
       <Dropdown.Toggle
-        alt="dropdown-toggle-menu-items"
         id={idProp}
         variant="none"
         className="dropdown-toggle-menu-items"

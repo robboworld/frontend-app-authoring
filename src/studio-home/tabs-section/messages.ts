@@ -45,6 +45,11 @@ const messages = defineMessages({
     id: 'course-authoring.studio-home.courses.tab.course.not.found.alert.clean.filters.button',
     defaultMessage: 'Clear filters',
   },
+  robboMoreTabs: {
+    id: 'robbo.studio-home.tabs.more',
+    defaultMessage: 'More...',
+    description: 'Robbo: label of the tab that holds the tabs that do not fit on a narrow screen',
+  },
   taxonomiesTabTitle: {
     id: 'course-authoring.studio-home.taxonomies.tab.title',
     defaultMessage: 'Taxonomies',

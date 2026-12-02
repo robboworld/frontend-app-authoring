@@ -362,5 +362,17 @@
   "course-authoring.robbo-course-type.certificate.off-hint": "Now learners enroll in «audit» and get no certificate. Turn it on and the course switches to «honor».",
   "course-authoring.robbo-course-type.certificate.on-pending": "After saving, the course switches to «honor». Set up the certificate itself in «Settings → Certificates».",
   "course-authoring.robbo-course-type.certificate.audit-learners": "Learners already in «audit» ({count}) are moved to «honor» too.",
-  "course-authoring.robbo-course-type.certificate.paid-needs-issued": "A certificate can be paid only in a course that issues certificates."
+  "course-authoring.robbo-course-type.certificate.paid-needs-issued": "A certificate can be paid only in a course that issues certificates.",
+  "robbo.studio-home.tabs.more": "More...",
+  "robbo.header.mobile-menu": "Menu",
+  "robbo.course-outline.card.menu.alt": "{kind, select, section {Section actions} subsection {Subsection actions} unit {Unit actions} other {Actions}}",
+  "robbo.tinymce.block-format.heading": "Heading {level}",
+  "robbo.tinymce.block-format.div": "Block (div)",
+  "robbo.tinymce.block-format.paragraph": "Paragraph",
+  "robbo.tinymce.block-format.preformatted": "Preformatted",
+  "robbo.tinymce.label-button.text": "Label",
+  "robbo.tinymce.label-button.tooltip": "Apply a \"Question\" label to specific text, recognized by screen readers. Recommended to improve accessibility.",
+  "robbo.studio-home.search.label": "Search",
+  "robbo.studio-home.search.submit": "Search",
+  "robbo.studio-home.search.clear": "Clear search"
 }

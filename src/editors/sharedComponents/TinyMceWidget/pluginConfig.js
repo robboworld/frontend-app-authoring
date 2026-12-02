@@ -1,4 +1,6 @@
+import { formatAppMessage } from '@src/constants/formatMessage';
 import { StrictDict } from '../../utils';
+import messages from './messages';
 import { buttons, plugins } from '../../data/constants/tinyMCE';
 
 const mapToolbars = toolbars => toolbars.map(toolbar => toolbar.join(' ')).join(' | ');
@@ -94,8 +96,13 @@ const pluginConfig = ({ placeholder, editorType, enableImageUpload }) => {
         convert_urls: false,
         placeholder,
         statusbar,
-        block_formats:
-          'Header 1=h1;Header 2=h2;Header 3=h3;Header 4=h4;Header 5=h5;Header 6=h6;Div=div;Paragraph=p;Preformatted=pre',
+        // Robbo: format names in the site language («Абзац» instead of «Paragraph»).
+        block_formats: [
+          ...[1, 2, 3, 4, 5, 6].map((level) => `${formatAppMessage(messages.robboBlockFormatHeading, { level })}=h${level}`),
+          `${formatAppMessage(messages.robboBlockFormatDiv)}=div`,
+          `${formatAppMessage(messages.robboBlockFormatParagraph)}=p`,
+          `${formatAppMessage(messages.robboBlockFormatPreformatted)}=pre`,
+        ].join(';'),
         forced_root_block: defaultFormat,
         powerpaste_allow_local_images: true,
         powerpaste_word_import: 'prompt',

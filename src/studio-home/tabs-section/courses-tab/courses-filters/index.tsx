@@ -130,6 +130,12 @@ const CoursesFilters = ({
           className="mr-4"
           data-testid="input-filter-courses-search"
           placeholder={intl.formatMessage(messages.coursesSearchPlaceholder)}
+          // Robbo: Paragon's defaults are English («submit search») and not translatable.
+          screenReaderText={{
+            label: intl.formatMessage(messages.robboSearchLabel),
+            submitButton: intl.formatMessage(messages.robboSearchSubmit),
+            clearButton: intl.formatMessage(messages.robboSearchClear),
+          }}
         />
         {isLoading && (
           <span className="search-field-loading" data-testid="loading-search-spinner">

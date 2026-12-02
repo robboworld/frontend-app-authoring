@@ -43,6 +43,7 @@ import {
 } from './data/selectors';
 import { startLinkCheck, fetchLinkCheckStatus, fetchRerunLinkUpdateStatus } from './data/thunks';
 import ScanResults from './scan-results';
+import { getSiteName } from '@src/generic/utils';
 
 const pollLinkCheckStatus = (dispatch: any, courseId: string, delay: number): number => {
   const interval = setInterval(() => {
@@ -222,7 +223,7 @@ const CourseOptimizerPage = () => {
           {intl.formatMessage(messages.pageTitle, {
             headingTitle: intl.formatMessage(messages.headingTitle),
             courseName: courseDetails?.name,
-            siteName: process.env.SITE_NAME,
+            siteName: getSiteName(),
           })}
         </title>
       </Helmet>

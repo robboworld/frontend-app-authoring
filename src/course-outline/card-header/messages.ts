@@ -109,6 +109,11 @@ const messages = defineMessages({
     id: 'course-authoring.course-outline.card.menu.manageTags',
     defaultMessage: 'Manage tags',
   },
+  robboItemMenuAlt: {
+    id: 'robbo.course-outline.card.menu.alt',
+    defaultMessage: '{kind, select, section {Section actions} subsection {Subsection actions} unit {Unit actions} other {Actions}}',
+    description: 'Robbo: accessible name of the ⋮ menu of a section, subsection or unit card in the course outline',
+  },
   readyToSyncButtonAlt: {
     id: 'course-authoring.course-outline.card.button.sync.alt',
     defaultMessage: 'Update available - click to sync',

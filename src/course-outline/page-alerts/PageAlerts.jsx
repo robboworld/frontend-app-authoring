@@ -29,6 +29,7 @@ import ErrorAlert from '@src/editors/sharedComponents/ErrorAlerts/ErrorAlert';
 import AlertMessage from '@src/generic/alert-message';
 import AlertProctoringError from '@src/generic/AlertProctoringError';
 import messages from './messages';
+import { getSiteName } from '@src/generic/utils';
 
 const PageAlerts = ({
   courseId,
@@ -116,7 +117,7 @@ const PageAlerts = ({
       >
         <div className="font-weight-normal text-gray mw-md">
           {intl.formatMessage(messages.discussionNotificationText, {
-            platformName: process.env.SITE_NAME,
+            platformName: getSiteName(),
           })}
         </div>
       </Alert>
@@ -162,7 +163,7 @@ const PageAlerts = ({
                 <FormattedMessage
                   {...messages.deprecationWarningDeprecatedBlockText}
                   values={{
-                    platformName: process.env.SITE_NAME,
+                    platformName: getSiteName(),
                     hyperlink: (
                       <Hyperlink
                         destination={`${studioBaseUrl}${deprecatedBlocksInfo.advanceSettingsUrl}`}

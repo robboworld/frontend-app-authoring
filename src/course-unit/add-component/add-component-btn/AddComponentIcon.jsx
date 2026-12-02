@@ -7,7 +7,8 @@ import { COMPONENT_TYPE_ICON_MAP } from '../../../generic/block-type-utils/const
 const AddComponentIcon = ({ type }) => {
   const icon = COMPONENT_TYPE_ICON_MAP[type] || EditNoteIcon;
 
-  return <Icon src={icon} screenReaderText={type} />;
+  // Robbo: decorative — the button already says «Добавить компонент: Текст»; the reader used to say «html» first.
+  return <Icon src={icon} />;
 };
 
 AddComponentIcon.propTypes = {

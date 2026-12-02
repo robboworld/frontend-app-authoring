@@ -35,6 +35,7 @@ import messages from './messages';
 import { LibrarySidebar } from '../library-sidebar';
 import LibraryCollectionComponents from './LibraryCollectionComponents';
 import LibraryFilterByPublished from '../generic/filter-by-published';
+import { getSiteName } from '@src/generic/utils';
 
 const HeaderActions = () => {
   const intl = useIntl();
@@ -196,7 +197,7 @@ const LibraryCollectionPage = () => {
     <div className="d-flex">
       <div className="flex-grow-1">
         <Helmet>
-          <title>{libraryData.title} | {process.env.SITE_NAME}</title>
+          <title>{libraryData.title} | {getSiteName()}</title>
         </Helmet>
         {!componentPickerMode && (
           <Header

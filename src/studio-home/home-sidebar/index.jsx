@@ -4,8 +4,7 @@ import { Hyperlink, MailtoLink } from '@openedx/paragon';
 import { useIntl } from '@edx/frontend-platform/i18n';
 
 import { COURSE_CREATOR_STATES } from '../../constants';
-import { useHelpUrls } from '../../help-urls/hooks';
-import { HelpSidebar, HelpSidebarLink } from '../../generic/help-sidebar';
+import { HelpSidebar } from '../../generic/help-sidebar';
 import { getStudioHomeData } from '../data/selectors';
 import messages from './messages';
 
@@ -20,7 +19,6 @@ const HomeSidebar = () => {
     techSupportEmail,
     courseCreatorStatus,
   } = useSelector(getStudioHomeData);
-  const { home: aboutHomeLink } = useHelpUrls(['home']);
 
   // eslint-disable-next-line max-len
   const isShowMailToGetInstruction = courseCreatorStatus === COURSE_CREATOR_STATES.disallowedForThisSite
@@ -42,11 +40,7 @@ const HomeSidebar = () => {
           ),
         })}
       </p>
-      <HelpSidebarLink
-        as="span"
-        pathToPage={aboutHomeLink || ''}
-        title={intl.formatMessage(messages.studioHomeLinkToGettingStarted, { studioName })}
-      />
+      {/* Robbo: no «Начало работы с …» link — it led to the outdated English edX docs; add it back with a Russian guide. */}
       {isShowMailToGetInstruction && (
         <>
           <hr />

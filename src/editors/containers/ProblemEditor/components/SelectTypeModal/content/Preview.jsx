@@ -21,8 +21,8 @@ const Preview = ({
   return (
     <Container style={{ width: '494px', height: '400px' }} className="bg-light-300 rounded p-4">
       <div className="small">
-        <FormattedMessage {...messages[`problemType.${problemType}.title`]} />{' '}
-        {intl.formatMessage(messages.problemTextInPreviewTitle)}
+        {/* Robbo: the type name alone — «<type> problem» became «Выбор одного ответа задача» in Russian. */}
+        <FormattedMessage {...messages[`problemType.${problemType}.title`]} />
       </div>
       <Image
         fluid

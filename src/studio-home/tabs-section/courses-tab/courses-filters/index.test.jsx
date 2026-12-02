@@ -53,7 +53,8 @@ describe('CoursesFilters', () => {
 
   it('renders component', () => {
     renderComponent();
-    expect(screen.getByText('search')).toBeInTheDocument();
+    // Robbo: screen reader label from our messages instead of Paragon's English default «search».
+    expect(screen.getByText('Search')).toBeInTheDocument();
   });
 
   it('should render without crashing', () => {

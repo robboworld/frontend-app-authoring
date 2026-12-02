@@ -18,6 +18,7 @@ import * as tinyMCE from '../../data/constants/tinyMCE';
 import messages from './messages';
 import { containsBase64Image, getRelativeUrl, getStaticUrl, parseAssetName } from './utils';
 import { uploadImageAsset } from './robboImageAssets';
+import { getRobboTinyMceLanguage } from './robboTinyMceRu';
 import { isLibraryKey } from '@src/generic/key-utils';
 
 /** Cooldown so multi-image paste does not spam toasts. */
@@ -513,9 +514,9 @@ export const setupCustomBehavior = ({
   editor.ui.registry.addIcon('textToSpeech', tinyMCE.textToSpeechIcon);
   editor.ui.registry.addButton('customLabelButton', {
     icon: 'textToSpeech',
-    text: 'Label',
-    tooltip:
-      'Apply a "Question" label to specific text, recognized by screen readers. Recommended to improve accessibility.',
+    // Robbo: in the site language.
+    text: formatAppMessage(messages.robboLabelButtonText),
+    tooltip: formatAppMessage(messages.robboLabelButtonTooltip),
     onAction: toggleLabelFormatting,
   });
   if (editorType === 'expandable') {
@@ -745,6 +746,8 @@ export const editorConfig = ({
       max_height: maxHeight,
       contextmenu: 'link table',
       directionality: isLocaleRtl ? 'rtl' as const : 'ltr' as const,
+      // Robbo: toolbar strings in Russian («Абзац», «Отменить») instead of TinyMCE's English defaults.
+      language: getRobboTinyMceLanguage(getLocale()),
       document_base_url: baseURL,
       imagetools_cors_hosts: [removeProtocolFromUrl(lmsEndpointUrl), removeProtocolFromUrl(studioEndpointUrl)],
       imagetools_toolbar: imageToolbar,

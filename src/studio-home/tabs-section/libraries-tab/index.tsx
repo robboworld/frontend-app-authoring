@@ -23,6 +23,7 @@ import { getLibraryV1ExportUrl } from '@src/studio-home/data/api';
 import { parseLibraryKey } from '@src/generic/key-utils';
 
 import messages from '../messages';
+import searchMessages from '@src/studio-home/tabs-section/courses-tab/courses-filters/messages';
 import { MigrateLegacyLibrariesAlert } from './MigrateLegacyLibrariesAlert';
 
 const CardList = ({
@@ -307,6 +308,12 @@ export const LibrariesList = ({
             value={search}
             className="mr-4"
             placeholder={intl.formatMessage(messages.librariesV2TabLibrarySearchPlaceholder)}
+            // Robbo: Paragon's defaults are English («submit search»).
+            screenReaderText={{
+              label: intl.formatMessage(searchMessages.robboSearchLabel),
+              submitButton: intl.formatMessage(searchMessages.robboSearchSubmit),
+              clearButton: intl.formatMessage(searchMessages.robboSearchClear),
+            }}
           />
           <MigrationFilter filters={migrationFilter} setFilters={setMigrationFilter} />
           <ActionRow.Spacer />

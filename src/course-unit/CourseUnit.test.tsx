@@ -798,7 +798,7 @@ describe('<CourseUnit />', () => {
       .reply(200, courseSectionVerticalMock);
 
     const problemButton = await screen.findByRole('button', {
-      name: new RegExp(`problem ${addComponentMessages.buttonText.defaultMessage} Problem`, 'i'),
+      name: new RegExp(`^${addComponentMessages.buttonText.defaultMessage} Problem$`, 'i'),
       hidden: true,
     });
 

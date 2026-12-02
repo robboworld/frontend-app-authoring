@@ -96,9 +96,9 @@ describe('<AddComponent />', () => {
     Object.keys(componentTemplates).forEach((component) => {
       const btn = getByRole('button', {
         name: new RegExp(
-          `${componentTemplates[component].type} ${messages.buttonText.defaultMessage} ${
+          `^${messages.buttonText.defaultMessage} ${
             getButtonLabel(componentTemplates[component])
-          }`,
+          }( ${messages.betaBadge.defaultMessage})?$`,
           'i',
         ),
       });
@@ -158,9 +158,9 @@ describe('<AddComponent />', () => {
 
       return expect(getByRole('button', {
         name: new RegExp(
-          `${componentTemplates[component].type} ${messages.buttonText.defaultMessage} ${
+          `^${messages.buttonText.defaultMessage} ${
             getButtonLabel(componentTemplates[component])
-          }`,
+          }( ${messages.betaBadge.defaultMessage})?$`,
           'i',
         ),
       })).toBeInTheDocument();
@@ -234,7 +234,7 @@ describe('<AddComponent />', () => {
     const { getByRole } = renderComponent();
 
     const discussionButton = getByRole('button', {
-      name: new RegExp(`problem ${messages.buttonText.defaultMessage} Problem`, 'i'),
+      name: new RegExp(`^${messages.buttonText.defaultMessage} Problem$`, 'i'),
     });
 
     await user.click(discussionButton);
