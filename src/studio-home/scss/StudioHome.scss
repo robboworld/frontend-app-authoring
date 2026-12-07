@@ -110,3 +110,74 @@
     color: var(--pgn-color-gray-700);
   }
 }
+
+// Robbo: extra components in the new course form — one field like the inputs above it,
+// checkboxes in its menu, so a longer list does not make the form longer
+.create-course-modules {
+  // same right edge as the inputs: Paragon gives their decorator group this end margin from 576px (sm) up
+  .create-course-modules__dropdown {
+    @media (min-width: 576px) {
+      margin-inline-end: var(--pgn-spacing-form-control-gutter);
+    }
+  }
+
+  .create-course-modules__toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--pgn-spacing-spacer-2, .5rem);
+    height: auto;
+    min-height: 2.75rem;
+    text-align: start;
+    cursor: pointer;
+
+    &::after {
+      flex-shrink: 0;
+    }
+  }
+
+  .create-course-modules__value {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    &.is-empty {
+      color: var(--pgn-color-gray-500);
+    }
+  }
+
+  .create-course-modules__menu {
+    width: 100%;
+    max-height: min(20rem, 50vh);
+    overflow-y: auto;
+    padding: var(--pgn-spacing-spacer-3, 1rem);
+  }
+
+  .create-course-modules__list {
+    > * + * {
+      margin-top: .5rem;
+    }
+
+    .pgn__form-checkbox {
+      max-width: 100%;
+
+      // the form's group label style (CreateOrRerunCourseForm.scss) is not meant for checkbox labels
+      .pgn__form-label {
+        font-size: inherit;
+        line-height: var(--pgn-size-form-control-indicator-base);
+        color: inherit;
+        margin-bottom: 0;
+        overflow-wrap: anywhere;
+      }
+    }
+  }
+
+  .create-course-modules__note {
+    margin: var(--pgn-spacing-spacer-3, 1rem) 0 0;
+    padding-top: var(--pgn-spacing-spacer-2, .5rem);
+    border-top: 1px solid var(--pgn-color-light-400);
+    font-size: .875rem;
+    color: var(--pgn-color-gray-500);
+  }
+}

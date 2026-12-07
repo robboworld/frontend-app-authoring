@@ -37,6 +37,22 @@ const messages = defineMessages({
     id: 'course-authoring.studio-home.new-course.archive.read-error',
     defaultMessage: 'Could not read the file. Choose a .tar.gz file downloaded via course export.',
   },
+  modulesLabel: {
+    id: 'course-authoring.studio-home.new-course.modules.label',
+    defaultMessage: 'Extra components',
+  },
+  modulesHelpText: {
+    id: 'course-authoring.studio-home.new-course.modules.help-text',
+    defaultMessage: 'Optional. They appear in the «Advanced» menu of a unit; the list can be changed later in Advanced settings.',
+  },
+  modulesNone: {
+    id: 'course-authoring.studio-home.new-course.modules.none',
+    defaultMessage: 'None selected',
+  },
+  modulesAlwaysNote: {
+    id: 'course-authoring.studio-home.new-course.modules.always-note',
+    defaultMessage: 'Polls, LTI and Google documents are in every course without choosing.',
+  },
 });
 
 export default messages;
