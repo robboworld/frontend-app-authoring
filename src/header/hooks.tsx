@@ -2,6 +2,7 @@
  * Modifications Copyright (C) 2026 Robbo. See NOTICE at repository root.
  */
 import { getConfig } from '@edx/frontend-platform';
+import { getAuthenticatedUser } from '@edx/frontend-platform/auth';
 import { useIntl } from '@edx/frontend-platform/i18n';
 import { useSelector } from 'react-redux';
 import { Badge } from '@openedx/paragon';
@@ -203,6 +204,14 @@ export const useToolsMenuItems = (courseId: string) => {
         ),
       }] :
       []),
+    // Robbo: who changed what in the course — a page of the LMS (lms/djangoapps/robbo_course_history),
+    // for platform staff only; the page itself checks the same and is a 404 for everyone else.
+    ...(getAuthenticatedUser()?.administrator
+      ? [{
+        href: `${getConfig().LMS_BASE_URL}/robbo/course-history/${courseId}/`,
+        title: intl.formatMessage(messages['header.links.robboCourseHistory']),
+      }]
+      : []),
   ];
 
   return items;

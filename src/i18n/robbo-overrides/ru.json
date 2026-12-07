@@ -3660,6 +3660,7 @@
   "course-authoring.robbo-course-type.saved": "Тип курса сохранён",
   "course-authoring.robbo-course-type.save-error": "Не удалось сохранить тип курса.",
   "course-authoring.header.links.robbo-course-type": "Тип курса",
+  "course-authoring.header.links.robbo-course-history": "История курса",
   "course-authoring.course-outline.card.menu.paid-only-on": "Только полный доступ",
   "course-authoring.course-outline.card.menu.paid-only-off": "Сделать доступным всем",
   "course-authoring.course-outline.card.badge.paid-only": "Только полный доступ",
