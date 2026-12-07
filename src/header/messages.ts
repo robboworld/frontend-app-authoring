@@ -199,6 +199,11 @@ const messages = defineMessages({
     defaultMessage: 'Course type',
     description: 'Link to the Robbo «Тип курса» settings page (paid full access, paid certificate)',
   },
+  'header.links.robboCourseHistory': {
+    id: 'course-authoring.header.links.robbo-course-history',
+    defaultMessage: 'Course history',
+    description: 'Link to the Robbo course history page in the LMS (who changed what), shown to platform staff only',
+  },
   'header.robbo.lms.aria': {
     id: 'robbo.header.lms.aria',
     defaultMessage: 'Go to LMS',
