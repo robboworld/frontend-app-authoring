@@ -1,3 +1,8 @@
+/**
+ * Modifications Copyright (C) 2026 Robbo. See NOTICE at repository root.
+ * Robbo: import of an archive after creation (importFile), extra fields of the new course form
+ * (extraFields, sent with extraCourseData).
+ */
 import React, { useRef, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { useParams } from 'react-router-dom';
@@ -31,6 +36,8 @@ const CreateOrRerunCourseForm = ({
   onClickCancel,
   importFile,
   children,
+  extraFields,
+  extraCourseData,
 }) => {
   const { courseId } = useParams();
   const savingStatus = useSelector(getSavingStatus);
@@ -146,7 +153,7 @@ const CreateOrRerunCourseForm = ({
 
   const handleOnClickCreate = () => {
     const courseData = isCreateNewCourse
-      ? values
+      ? { ...values, ...extraCourseData }
       : { ...values, sourceCourseKey: courseId };
     dispatch(updateCreateOrRerunCourseQuery(courseData, !isCreateNewCourse));
   };
@@ -265,6 +272,7 @@ const CreateOrRerunCourseForm = ({
             )}
           </Form.Group>
         ))}
+        {extraFields}
         <ActionRow className="justify-content-start">
           <Button
             variant="outline-primary"
@@ -293,6 +301,8 @@ CreateOrRerunCourseForm.defaultProps = {
   isCreateNewCourse: false,
   importFile: null,
   children: null,
+  extraFields: null,
+  extraCourseData: {},
 };
 
 CreateOrRerunCourseForm.propTypes = {
@@ -308,6 +318,9 @@ CreateOrRerunCourseForm.propTypes = {
   // Robbo: OLX archive to import into the newly created course
   importFile: PropTypes.instanceOf(File),
   children: PropTypes.node,
+  // Robbo: form groups after the course key fields, and what they add to the new course request
+  extraFields: PropTypes.node,
+  extraCourseData: PropTypes.shape({}),
 };
 
 export default CreateOrRerunCourseForm;
