@@ -7,6 +7,7 @@ import {
   getConfig,
   getPath,
 } from '@edx/frontend-platform';
+import { getLocale } from '@edx/frontend-platform/i18n';
 import { AppProvider } from '@edx/frontend-platform/react';
 import React, { StrictMode, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -157,6 +158,8 @@ const App = () => {
 initRobboErrors({ app: 'authoring', audience: 'staff' });
 
 subscribe(APP_READY, () => {
+  // index.html ships lang="en-us"; screen readers and browser translation need the real UI language.
+  document.documentElement.lang = getLocale();
   const root = createRoot(document.getElementById('root'));
 
   root.render(
