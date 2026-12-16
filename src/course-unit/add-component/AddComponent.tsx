@@ -38,6 +38,7 @@ type ComponentTemplateData = {
     disabled?: boolean;
     disabledReason?: string;
     singleInstance?: boolean;
+    description?: string;
   }>;
   supportLegend: {
     allowUnsupportedXblocks?: boolean;

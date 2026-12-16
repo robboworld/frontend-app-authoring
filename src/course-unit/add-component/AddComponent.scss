@@ -10,6 +10,18 @@
   }
 }
 
-.add-component-modal-radio .pgn__form-radio-input {
-  min-width: 1.25rem;
+// The name and, for «Advanced», a line about what the component does (robbo_component_help.py on the
+// server); the radio takes the free width so a long description wraps instead of pushing the support label out.
+.add-component-modal-radio {
+  flex: 1 1 auto;
+  min-width: 0;
+
+  .pgn__form-radio-input {
+    min-width: 1.25rem;
+  }
+
+  .pgn__form-text {
+    margin-top: .125rem;
+    overflow-wrap: anywhere;
+  }
 }
