@@ -209,6 +209,16 @@ const messages = defineMessages({
     defaultMessage: 'Go to LMS',
     description: 'Accessible name of the LMS header pill',
   },
+  'header.robbo.lms.courseAria': {
+    id: 'robbo.header.lms.courseAria',
+    defaultMessage: 'Open this course in LMS',
+    description: 'Accessible name of the LMS header pill on a course page: it opens the same section of the course in LMS',
+  },
+  'header.robbo.lms.home': {
+    id: 'robbo.header.lms.home',
+    defaultMessage: 'LMS home',
+    description: 'Small badge on the LMS header pill (course pages): opens the LMS main page',
+  },
   robboMobileMenu: {
     id: 'robbo.header.mobile-menu',
     defaultMessage: 'Menu',

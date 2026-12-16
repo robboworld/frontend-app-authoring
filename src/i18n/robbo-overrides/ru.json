@@ -3630,6 +3630,8 @@
   "robbo.header.user.whatsNew": "Что нового",
   "robbo.header.lms.label": "LMS",
   "robbo.header.lms.aria": "Перейти в LMS",
+  "robbo.header.lms.courseAria": "Открыть этот курс в LMS",
+  "robbo.header.lms.home": "Главная LMS",
   "course-authoring.robbo-course-type.title": "Тип курса",
   "course-authoring.robbo-course-type.subtitle": "Настройки",
   "course-authoring.robbo-course-type.description": "Что в этом курсе платное. Само обучение остаётся бесплатным: ученики записываются на курс без оплаты.",
