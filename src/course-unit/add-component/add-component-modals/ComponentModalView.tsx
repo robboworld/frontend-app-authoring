@@ -15,6 +15,8 @@ interface ComponentTemplate {
   displayName: string;
   supportLevel?: string | boolean;
   disabled?: boolean;
+  /** Robbo: what the component does, from the server (robbo_component_help.py); shown under the name. */
+  description?: string;
 }
 
 interface ComponentModalViewProps {
@@ -130,6 +132,7 @@ const ComponentModalView = ({
                     className="add-component-modal-radio"
                     value={value}
                     disabled={!!componentTemplate.disabled}
+                    description={componentTemplate.description}
                   >
                     {componentTemplate.displayName}
                   </Form.Radio>
