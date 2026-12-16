@@ -13,6 +13,7 @@ import { useIntl } from '@edx/frontend-platform/i18n';
 import messages from './messages';
 import { useRobboHeaderSlot } from './robboHeaderSlot';
 import RobboNotificationsBell from './robboNotificationsBell';
+import { useLmsCourseUrl } from './robboPlatformSwitch';
 import { findUserMenuToggle, type RobboWhatsNewState, useRobboUserMenuWhatsNew } from './robboUserMenuWhatsNew';
 import RobboWhatsNew from './robboWhatsNew';
 
@@ -29,24 +30,42 @@ const RobboHeaderExtras = ({ shellRef }: RobboHeaderExtrasProps) => {
   const [whatsNew, setWhatsNew] = useState<RobboWhatsNewState | null>(null);
   const profileToggle = useCallback(() => findUserMenuToggle(shellRef.current), [shellRef]);
   useRobboUserMenuWhatsNew(shellRef, whatsNew, intl.formatMessage(messages['header.robbo.whatsNew']));
-  if (!slot) {
-    return null;
-  }
   const lmsUrl: string = getConfig().LMS_BASE_URL || '';
   // Same audience as the LMS «Студия» pill: superuser / global staff (`administrator` in JWT).
   const showLmsLink = Boolean(lmsUrl && getAuthenticatedUser()?.administrator);
+  // On a course page the pill opens the same section of the course in LMS; the small «home» badge
+  // on it keeps the old way to the LMS main page (robboPlatformSwitch.ts).
+  const lmsCourseUrl = useLmsCourseUrl(showLmsLink ? lmsUrl : '');
+  if (!slot) {
+    return null;
+  }
+  const lmsHomeLabel = intl.formatMessage(messages['header.robbo.lms.home']);
   return createPortal(
     <>
       <RobboWhatsNew profileToggle={profileToggle} onChange={setWhatsNew} />
       <RobboNotificationsBell />
       {showLmsLink && (
-        <a
-          className="robbo-header-lms-link__btn"
-          href={lmsUrl}
-          aria-label={intl.formatMessage(messages['header.robbo.lms.aria'])}
-        >
-          {intl.formatMessage(messages['header.robbo.lms'])}
-        </a>
+        <span className="robbo-header-lms-link">
+          <a
+            className="robbo-header-lms-link__btn"
+            href={lmsCourseUrl || lmsUrl}
+            aria-label={intl.formatMessage(messages[lmsCourseUrl ? 'header.robbo.lms.courseAria' : 'header.robbo.lms.aria'])}
+          >
+            {intl.formatMessage(messages['header.robbo.lms'])}
+          </a>
+          {lmsCourseUrl && (
+            <a
+              className="robbo-header-platform-home"
+              href={lmsUrl}
+              aria-label={lmsHomeLabel}
+              title={lmsHomeLabel}
+            >
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+                <path d="M2 7.5 8 2l6 5.5M4 6v8h3v-4h2v4h3V6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+              </svg>
+            </a>
+          )}
+        </span>
       )}
     </>,
     slot,
