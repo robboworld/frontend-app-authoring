@@ -120,7 +120,7 @@ const TopicItem = ({
           className="m-2"
         >
           <Form.Control
-            floatingLabel="Topic name"
+            floatingLabel={intl.formatMessage(messages.discussionTopicName)}
             onChange={handleChange}
             onBlur={(event) => handleFocusOut(event)}
             value={name}
