@@ -14,7 +14,10 @@ import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useIntl } from '@edx/frontend-platform/i18n';
 import {
-  Button, Form, Hyperlink, Icon,
+  Button,
+  Form,
+  Hyperlink,
+  Icon,
 } from '@openedx/paragon';
 import { Crop, Warning } from '@openedx/paragon/icons';
 
@@ -101,11 +104,13 @@ const CourseCardImagePreview = ({
     }
   }, [imageSize]);
 
-  const imageWarnings = imageSize ? [
-    isBelowRecommended(imageSize)
+  const imageWarnings = imageSize ?
+    [
+      isBelowRecommended(imageSize)
       && intl.formatMessage(messages.imageTooSmall, getRecommendedSize(getCatalogFrameRatio(imageSize))),
-    !fitsCatalogFrame(imageSize) && intl.formatMessage(messages.imageOutsideCatalogRatio),
-  ].filter(Boolean) : [];
+      !fitsCatalogFrame(imageSize) && intl.formatMessage(messages.imageOutsideCatalogRatio),
+    ].filter(Boolean) :
+    [];
 
   const renderHead = (target: PreviewTarget, place: string) => (
     <div className="robbo-card-preview-field__head">
@@ -140,7 +145,10 @@ const CourseCardImagePreview = ({
             {intl.formatMessage(messages.imageSize, imageSize)}
           </p>
           {imageWarnings.map((warning) => (
-            <p key={warning as string} className="robbo-card-preview-field__note robbo-card-preview-field__note--warning">
+            <p
+              key={warning as string}
+              className="robbo-card-preview-field__note robbo-card-preview-field__note--warning"
+            >
               <Icon src={Warning} size="xs" className="robbo-card-preview-field__warning-icon" />
               {warning}
             </p>

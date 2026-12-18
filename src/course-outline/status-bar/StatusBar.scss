@@ -19,12 +19,12 @@
 
 /* Course release date link — Robbo green (Paragon default link is edx-blue). */
 a.status-bar-course-dates {
-  color: var(--pgn-color-primary-500, #00af41);
+  color: var(--pgn-color-primary-500, #00AF41);
 
   &:hover,
   &:focus,
   &:focus-visible {
-    color: var(--pgn-color-primary-700, #007a2e);
+    color: var(--pgn-color-primary-700, #007A2E);
   }
 
   .pgn__icon {

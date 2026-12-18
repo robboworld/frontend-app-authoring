@@ -12,11 +12,23 @@
  * original and frame (cropMetadata), so cropping it again starts from the original.
  */
 import {
-  CSSProperties, KeyboardEvent, PointerEvent, useEffect, useRef, useState,
+  CSSProperties,
+  KeyboardEvent,
+  PointerEvent,
+  useEffect,
+  useRef,
+  useState,
 } from 'react';
 import { useIntl } from '@edx/frontend-platform/i18n';
 import {
-  ActionRow, Alert, Button, ButtonGroup, Form, Icon, ModalDialog, StatefulButton,
+  ActionRow,
+  Alert,
+  Button,
+  ButtonGroup,
+  Form,
+  Icon,
+  ModalDialog,
+  StatefulButton,
 } from '@openedx/paragon';
 import { Info } from '@openedx/paragon/icons';
 
@@ -119,12 +131,15 @@ const loadCropSource = async (imageUrl: string): Promise<CropSource> => {
 };
 
 const CardImageCropper = ({
-  isOpen, imageUrl, onClose, onApply,
+  isOpen,
+  imageUrl,
+  onClose,
+  onApply,
 }: CardImageCropperProps) => {
   const intl = useIntl();
   const viewportRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
-  const dragRef = useRef<{ x: number, y: number } | null>(null);
+  const dragRef = useRef<{ x: number; y: number; } | null>(null);
   const [source, setSource] = useState<CropSource | null>(null);
   const image = source?.image || null;
   const [crop, setCrop] = useState<CropRect | null>(null);
@@ -169,7 +184,7 @@ const CardImageCropper = ({
   // (otherwise the dimmed picture around the frame shows it).
   const spansWidth = Boolean(size && crop && crop.width >= size.width - 0.5);
   const spansHeight = Boolean(size && crop && crop.height >= size.height - 0.5);
-  let lockedHint = null;
+  let lockedHint: typeof messages.cropLockedBothSmall | null = null;
   if (size && maxZoom <= 1) {
     if (spansWidth && spansHeight) {
       lockedHint = messages.cropLockedBothSmall;
@@ -190,12 +205,14 @@ const CardImageCropper = ({
     const handleWheel = (event: globalThis.WheelEvent) => {
       event.preventDefault();
       const factor = event.deltaY < 0 ? ZOOM_STEP : 1 / ZOOM_STEP;
-      setCrop((current) => current && zoomCrop(
-        current,
-        getCropZoom(current, imageSize, frameRatio) * factor,
-        imageSize,
-        frameRatio,
-      ));
+      setCrop((current) =>
+        current && zoomCrop(
+          current,
+          getCropZoom(current, imageSize, frameRatio) * factor,
+          imageSize,
+          frameRatio,
+        )
+      );
     };
     viewport.addEventListener('wheel', handleWheel, { passive: false });
     return () => viewport.removeEventListener('wheel', handleWheel);
@@ -250,7 +267,10 @@ const CardImageCropper = ({
     }
     const step = crop.width * (event.shiftKey ? KEY_STEP_LARGE : KEY_STEP);
     const moves: Record<string, [number, number]> = {
-      ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step],
+      ArrowLeft: [-step, 0],
+      ArrowRight: [step, 0],
+      ArrowUp: [0, -step],
+      ArrowDown: [0, step],
     };
     if (moves[event.key]) {
       move(...moves[event.key]);
@@ -273,7 +293,11 @@ const CardImageCropper = ({
     try {
       const fileName = getCropFileName(source.path, ratio);
       const blob = await writeCropMetadata(await cropToBlob(source.image, crop, frameRatio, fileName), {
-        source: source.path, x: crop.x, y: crop.y, width: crop.width, ratio,
+        source: source.path,
+        x: crop.x,
+        y: crop.y,
+        width: crop.width,
+        ratio,
       });
       await onApply(new File([blob], fileName, { type: blob.type }));
       onClose();
@@ -293,12 +317,14 @@ const CardImageCropper = ({
   // «Мои курсы» band: the 16:9 middle of the frame (all of a 16:9 frame).
   const dashboardHeight = Math.min(1, frameRatio / DASHBOARD_RATIO) * 100;
   const dashboardStyle = { height: `${dashboardHeight}%`, top: `${(100 - dashboardHeight) / 2}%` };
-  const imageStyle = size && crop ? {
-    height: `${(size.height / crop.height) * 100}%`,
-    left: `${(-crop.x / crop.width) * 100}%`,
-    top: `${(-crop.y / crop.height) * 100}%`,
-    width: `${(size.width / crop.width) * 100}%`,
-  } : undefined;
+  const imageStyle = size && crop ?
+    {
+      height: `${(size.height / crop.height) * 100}%`,
+      left: `${(-crop.x / crop.width) * 100}%`,
+      top: `${(-crop.y / crop.height) * 100}%`,
+      width: `${(size.width / crop.width) * 100}%`,
+    } :
+    undefined;
 
   return (
     <ModalDialog
@@ -330,7 +356,13 @@ const CardImageCropper = ({
           >
             <div ref={frameRef} className="robbo-card-cropper__frame">
               {image && imageStyle && (
-                <img className="robbo-card-cropper__image" src={image.src} alt="" style={imageStyle} draggable={false} />
+                <img
+                  className="robbo-card-cropper__image"
+                  src={image.src}
+                  alt=""
+                  style={imageStyle}
+                  draggable={false}
+                />
               )}
               <div className="robbo-card-cropper__shade" aria-hidden="true" />
               <div className="robbo-card-cropper__bounds robbo-card-cropper__bounds--catalog" aria-hidden="true">

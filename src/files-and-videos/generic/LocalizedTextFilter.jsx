@@ -31,7 +31,9 @@ const formatHeaderForLabel = (header) => {
  */
 const LocalizedTextFilter = ({
   column: {
-    filterValue, setFilter, Header,
+    filterValue,
+    setFilter,
+    Header,
   },
 }) => {
   const intl = useIntl();

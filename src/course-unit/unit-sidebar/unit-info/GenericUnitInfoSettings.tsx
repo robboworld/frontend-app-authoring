@@ -152,49 +152,52 @@ export const GenericUnitInfoSettings = (props: UnitInfoSettingsProps) => {
         <SidebarSection
           title={intl.formatMessage(messages.sidebarInfoAccessTitle)}
         >
-          {groupAccessFrom ? (
-            <GroupAccessLocked
-              source={groupAccessFrom}
-              itemCategory="vertical"
-              own={ownGroupAccess}
-              onClearOwn={() => mutateFn.mutate({
-                unitId: id,
-                type: PUBLISH_TYPES.republish,
-                isVisibleToStaffOnly: visibleToStaffOnly,
-                groupAccess: null,
-                clearGroupAccess: true,
-                discussionEnabled: !!discussionEnabled,
-                sectionId,
-                subsectionId,
-              }, { onSuccess: () => props.updateCallback?.() })}
-            />
-          ) : (
-          <Formik
-            initialValues={initialValues}
-            onSubmit={handleSaveGroups}
-          >
-            {({
-              values,
-              setFieldValue,
-              dirty,
-            }) => (
-              <Form>
-                <AccessEditComponent
-                  selectedPartitionIndex={values.selectedPartitionIndex}
-                  setFieldValue={setFieldValue}
-                  userPartitionInfo={userPartitionInfo}
-                  selectedGroups={values.selectedGroups}
-                  accessMode={values.accessMode}
-                />
-                {dirty && (
-                  <Button className="mt-3" type="submit" variant="primary">
-                    <FormattedMessage {...messages.visibilitySaveGroupsButton} />
-                  </Button>
+          {groupAccessFrom ?
+            (
+              <GroupAccessLocked
+                source={groupAccessFrom}
+                itemCategory="vertical"
+                own={ownGroupAccess}
+                onClearOwn={() =>
+                  mutateFn.mutate({
+                    unitId: id,
+                    type: PUBLISH_TYPES.republish,
+                    isVisibleToStaffOnly: visibleToStaffOnly,
+                    groupAccess: null,
+                    clearGroupAccess: true,
+                    discussionEnabled: !!discussionEnabled,
+                    sectionId,
+                    subsectionId,
+                  }, { onSuccess: () => props.updateCallback?.() })}
+              />
+            ) :
+            (
+              <Formik
+                initialValues={initialValues}
+                onSubmit={handleSaveGroups}
+              >
+                {({
+                  values,
+                  setFieldValue,
+                  dirty,
+                }) => (
+                  <Form>
+                    <AccessEditComponent
+                      selectedPartitionIndex={values.selectedPartitionIndex}
+                      setFieldValue={setFieldValue}
+                      userPartitionInfo={userPartitionInfo}
+                      selectedGroups={values.selectedGroups}
+                      accessMode={values.accessMode}
+                    />
+                    {dirty && (
+                      <Button className="mt-3" type="submit" variant="primary">
+                        <FormattedMessage {...messages.visibilitySaveGroupsButton} />
+                      </Button>
+                    )}
+                  </Form>
                 )}
-              </Form>
+              </Formik>
             )}
-          </Formik>
-          )}
         </SidebarSection>
         <SidebarSection
           title={intl.formatMessage(configureMessages.discussionEnabledSectionTitle)}

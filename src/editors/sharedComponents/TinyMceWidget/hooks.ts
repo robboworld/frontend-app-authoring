@@ -43,7 +43,7 @@ export const warnIfBase64Images = ({
 }: {
   htmlOrNode: string | Element | null | undefined;
   openImgModal?: () => void;
-  lastWarnedAtRef: { current: number };
+  lastWarnedAtRef: { current: number; };
 }) => {
   try {
     if (!containsBase64Image(htmlOrNode)) {
@@ -145,7 +145,7 @@ export const uploadAndInsertImageFile = async ({
   learningContextId,
   openImgModal,
 }: {
-  editor: { insertContent: (html: string) => void };
+  editor: { insertContent: (html: string) => void; };
   file: File;
   learningContextId?: string | null;
   openImgModal?: () => void;

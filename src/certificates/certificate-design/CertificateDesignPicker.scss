@@ -190,7 +190,7 @@
     gap: 2rem;
     align-items: start;
 
-    @media (max-width: 991.98px) {
+    @media (width <= 991.98px) {
       grid-template-columns: minmax(0, 1fr);
     }
   }
@@ -200,7 +200,7 @@
     position: sticky;
     top: 1rem;
 
-    @media (max-width: 991.98px) {
+    @media (width <= 991.98px) {
       position: static;
       order: -1;
     }
@@ -299,7 +299,7 @@
     left: 0;
     overflow: hidden;
     // Stretch, not crop: field positions are % of the background image.
-    background: #fff no-repeat 0 0 / 100% 100%;
+    background: #FFFFFF no-repeat 0 0 / 100% 100%;
     transform-origin: top left;
   }
 

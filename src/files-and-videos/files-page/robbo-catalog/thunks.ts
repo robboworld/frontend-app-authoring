@@ -25,12 +25,12 @@ export interface UploadOutcome {
 }
 
 /** Files waiting for the conflict dialog, keyed by file name (state.assets.duplicateFiles). */
-export type UploadConflicts = Record<string, { file: File; check: UploadCheck }>;
+export type UploadConflicts = Record<string, { file: File; check: UploadCheck; }>;
 
 export function robboAddAssetFile(
   courseId: string,
   file: File,
-  options: { folder?: string | null; onConflict?: 'replace' } = {},
+  options: { folder?: string | null; onConflict?: 'replace'; } = {},
 ) {
   return async (dispatch, getState): Promise<UploadOutcome> => {
     dispatch(updateEditStatus({ editType: 'add', status: RequestStatus.IN_PROGRESS }));
@@ -58,7 +58,7 @@ export function robboAddAssetFile(
  * Upload files right away when the course has no namesake; put the rest into
  * `duplicateFiles` for the conflict dialog.
  */
-export function robboValidateAssetFiles(courseId: string, files: File[], options: { folder?: string | null } = {}) {
+export function robboValidateAssetFiles(courseId: string, files: File[], options: { folder?: string | null; } = {}) {
   return async (dispatch): Promise<UploadOutcome[]> => {
     dispatch(updateEditStatus({ editType: 'add', status: RequestStatus.IN_PROGRESS }));
     dispatch(updateDuplicateFiles({ files: {} }));

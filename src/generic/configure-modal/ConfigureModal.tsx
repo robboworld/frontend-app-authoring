@@ -206,39 +206,41 @@ const ConfigureModal = ({
   };
 
   const renderGroupAccess = (values: any, setFieldValue: any, isSubsection: boolean) => (
-    groupAccessFrom ? (
-      <>
-        <h5 className="mt-4 text-gray-700">
-          {intl.formatMessage(isSubsection ? messages.subsectionAccess : messages.sectionAccess)}
-        </h5>
-        <hr />
-        <GroupAccessLocked
-          source={groupAccessFrom}
-          itemCategory={category}
-          own={ownGroupAccess}
-          ownCleared={values.clearOwnGroupAccess}
-          onClearOwn={() => setFieldValue('clearOwnGroupAccess', true)}
-          onUndoClearOwn={() => setFieldValue('clearOwnGroupAccess', false)}
-        />
-      </>
-    ) : (userPartitionInfo?.selectablePartitions.length || 0) > 0 && (
-      <Form.Group controlId="groupSelect" className="mb-0">
-        <h5 className="mt-4 text-gray-700">
-          {intl.formatMessage(isSubsection ? messages.subsectionAccess : messages.sectionAccess)}
-        </h5>
-        <hr />
-        <AccessEditComponent
-          selectedPartitionIndex={values.selectedPartitionIndex}
-          setFieldValue={setFieldValue}
-          userPartitionInfo={userPartitionInfo}
-          selectedGroups={values.selectedGroups}
-          accessMode={values.accessMode}
-        />
-        <Form.Text className="mt-2">
-          {intl.formatMessage(isSubsection ? messages.subsectionAccessHint : messages.sectionAccessHint)}
-        </Form.Text>
-      </Form.Group>
-    )
+    groupAccessFrom ?
+      (
+        <>
+          <h5 className="mt-4 text-gray-700">
+            {intl.formatMessage(isSubsection ? messages.subsectionAccess : messages.sectionAccess)}
+          </h5>
+          <hr />
+          <GroupAccessLocked
+            source={groupAccessFrom}
+            itemCategory={category}
+            own={ownGroupAccess}
+            ownCleared={values.clearOwnGroupAccess}
+            onClearOwn={() => setFieldValue('clearOwnGroupAccess', true)}
+            onUndoClearOwn={() => setFieldValue('clearOwnGroupAccess', false)}
+          />
+        </>
+      ) :
+      (userPartitionInfo?.selectablePartitions.length || 0) > 0 && (
+        <Form.Group controlId="groupSelect" className="mb-0">
+          <h5 className="mt-4 text-gray-700">
+            {intl.formatMessage(isSubsection ? messages.subsectionAccess : messages.sectionAccess)}
+          </h5>
+          <hr />
+          <AccessEditComponent
+            selectedPartitionIndex={values.selectedPartitionIndex}
+            setFieldValue={setFieldValue}
+            userPartitionInfo={userPartitionInfo}
+            selectedGroups={values.selectedGroups}
+            accessMode={values.accessMode}
+          />
+          <Form.Text className="mt-2">
+            {intl.formatMessage(isSubsection ? messages.subsectionAccessHint : messages.sectionAccessHint)}
+          </Form.Text>
+        </Form.Group>
+      )
   );
 
   const dialogTitle = isXBlockComponent
@@ -258,7 +260,10 @@ const ConfigureModal = ({
         });
       },
       renderBody: (values, setFieldValue) => (
-        <Tabs activeKey={activeTab} onSelect={(key) => setActiveTab(key || 'basic')}>
+        <Tabs
+          activeKey={activeTab}
+          onSelect={(key) => setActiveTab(key || 'basic')}
+        >
           <Tab eventKey="basic" title={intl.formatMessage(messages.basicTabTitle)}>
             <BasicTab
               values={values}
@@ -305,7 +310,10 @@ const ConfigureModal = ({
         });
       },
       renderBody: (values, setFieldValue) => (
-        <Tabs activeKey={activeTab} onSelect={(key) => setActiveTab(key || 'basic')}>
+        <Tabs
+          activeKey={activeTab}
+          onSelect={(key) => setActiveTab(key || 'basic')}
+        >
           <Tab eventKey="basic" title={intl.formatMessage(messages.basicTabTitle)}>
             <BasicTab
               values={values}

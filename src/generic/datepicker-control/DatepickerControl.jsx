@@ -92,11 +92,9 @@ const DatepickerControl = ({
           selectsStart
           showTimeSelect={type === DATEPICKER_TYPES.time}
           showTimeSelectOnly={type === DATEPICKER_TYPES.time}
-          placeholderText={
-            isTimePicker
-              ? intl.formatMessage(messages.timePlaceholder)
-              : intl.formatMessage(messages.datePlaceholder)
-          }
+          placeholderText={isTimePicker
+            ? intl.formatMessage(messages.timePlaceholder)
+            : intl.formatMessage(messages.datePlaceholder)}
           showPopperArrow={false}
           aria-describedby={describedByIds}
           onChange={(date) => {

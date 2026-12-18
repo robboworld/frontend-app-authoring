@@ -29,7 +29,12 @@ interface DashboardCardMockProps {
 const DATE_FORMAT = { year: 'numeric', month: 'long', day: 'numeric' } as const;
 
 const DashboardCardMock = ({
-  imageUrl, title, startDate, endDate, lmsData, safeZone,
+  imageUrl,
+  title,
+  startDate,
+  endDate,
+  lmsData,
+  safeZone,
 }: DashboardCardMockProps) => {
   const intl = useIntl();
   const [isPlaceholder, setIsPlaceholder] = useState(false);
@@ -59,7 +64,7 @@ const DashboardCardMock = ({
   const isAudit = lmsData?.enrollment.isAudit ?? true;
 
   // CourseBanner (course not open yet) and CertificateBanner (nothing earned, not passing).
-  const banners: Array<{ key: string, variant: string, content: ReactNode }> = [];
+  const banners: Array<{ key: string; variant: 'info' | 'warning'; content: ReactNode; }> = [];
   if (!isStarted && start) {
     banners.push({
       key: 'not-started',
@@ -78,7 +83,9 @@ const DashboardCardMock = ({
       banners.push({
         key: 'grade',
         variant: 'warning',
-        content: `${intl.formatMessage(messages.dashboardNotEligible)}  ${intl.formatMessage(messages.dashboardViewGrades)}`,
+        content: `${intl.formatMessage(messages.dashboardNotEligible)}  ${
+          intl.formatMessage(messages.dashboardViewGrades)
+        }`,
       });
     } else {
       banners.push({

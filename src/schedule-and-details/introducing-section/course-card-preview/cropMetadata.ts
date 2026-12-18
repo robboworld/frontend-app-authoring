@@ -26,10 +26,11 @@ const isJpeg = (bytes: Uint8Array) => bytes[0] === 0xff && bytes[1] === 0xd8;
 const viewOf = (bytes: Uint8Array) => new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
 
 // PNG text chunks are Latin-1: keep the JSON ASCII.
-const toAsciiJson = (value: CropMetadata) => JSON.stringify(value).replace(
-  /[\u007f-￿]/g,
-  (char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, '0')}`,
-);
+const toAsciiJson = (value: CropMetadata) =>
+  JSON.stringify(value).replace(
+    /[\u007f-￿]/g,
+    (char) => `\\u${char.charCodeAt(0).toString(16).padStart(4, '0')}`,
+  );
 
 const CRC_TABLE = Uint32Array.from({ length: 256 }, (_, n) => {
   let c = n;
@@ -51,8 +52,10 @@ const parseMetadata = (text: string): CropMetadata | null => {
   try {
     const data = JSON.parse(text);
     const isNumber = (value: unknown) => typeof value === 'number' && Number.isFinite(value);
-    if (typeof data.source === 'string' && data.source && isNumber(data.x) && isNumber(data.y)
-      && isNumber(data.width) && data.width > 0) {
+    if (
+      typeof data.source === 'string' && data.source && isNumber(data.x) && isNumber(data.y)
+      && isNumber(data.width) && data.width > 0
+    ) {
       return {
         source: data.source,
         x: data.x,

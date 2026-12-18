@@ -3,7 +3,8 @@ import {
   Button,
   AlertModal,
 } from '@openedx/paragon';
-import { useIntl, type MessageDescriptor } from '@edx/frontend-platform/i18n';
+import { useIntl } from '@edx/frontend-platform/i18n';
+import type { MessageDescriptor } from 'react-intl';
 
 import {
   courseBlockNameGenitiveMessages,

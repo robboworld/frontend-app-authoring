@@ -67,7 +67,9 @@ const CourseHoursField = ({ courseId, hours }: CourseHoursFieldProps) => {
         </div>
         {error && <Form.Control.Feedback type="invalid">{error}</Form.Control.Feedback>}
         {!error && !hours && (
-          <Form.Text className="certificate-design__hours-missing">{intl.formatMessage(messages.hoursMissing)}</Form.Text>
+          <Form.Text className="certificate-design__hours-missing">
+            {intl.formatMessage(messages.hoursMissing)}
+          </Form.Text>
         )}
         {!error && !!hours && <Form.Text>{intl.formatMessage(messages.hoursHint)}</Form.Text>}
       </Form.Group>

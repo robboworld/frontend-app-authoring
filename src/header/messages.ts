@@ -191,7 +191,7 @@ const messages = defineMessages({
   },
   'header.robbo.whatsNew': {
     id: 'robbo.header.user.whatsNew',
-    defaultMessage: "What's new",
+    defaultMessage: 'What\'s new',
     description: 'User menu item that opens the latest platform changes (if chosen in account settings)',
   },
   'header.links.robboCourseType': {

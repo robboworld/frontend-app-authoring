@@ -8,10 +8,8 @@ import { defineMessages } from '@edx/frontend-platform/i18n';
 const messages = defineMessages({
   base64ImagePasteWarning: {
     id: 'authoring.tinymce.base64ImagePasteWarning',
-    defaultMessage:
-      'Images pasted together with text are stored inside the component. They will be moved to Files when you save.',
-    description:
-      'Warning when an author pastes or inserts an inline base64 (data:image) image into TinyMCE',
+    defaultMessage: 'Images pasted together with text are stored inside the component. They will be moved to Files when you save.',
+    description: 'Warning when an author pastes or inserts an inline base64 (data:image) image into TinyMCE',
   },
   base64ImagePasteAction: {
     id: 'authoring.tinymce.base64ImagePasteAction',
@@ -20,8 +18,7 @@ const messages = defineMessages({
   },
   desktopFilePasteHint: {
     id: 'authoring.tinymce.desktopFilePasteHint',
-    defaultMessage:
-      'Copying a file from the desktop does not put the image in the browser clipboard. Use “Add Image” or drag the file into the editor.',
+    defaultMessage: 'Copying a file from the desktop does not put the image in the browser clipboard. Use “Add Image” or drag the file into the editor.',
     description: 'Hint when Ctrl+V after copying an image file in the OS file manager does nothing',
   },
   imageUploadFailed: {
@@ -41,14 +38,12 @@ const messages = defineMessages({
   },
   imagesMovedOnSave: {
     id: 'authoring.tinymce.imagesMovedOnSave',
-    defaultMessage:
-      '{moved, plural, one {# image was} other {# images were}} moved to Files{reused, plural, =0 {} other {, # of them had already been uploaded}}.',
+    defaultMessage: '{moved, plural, one {# image was} other {# images were}} moved to Files{reused, plural, =0 {} other {, # of them had already been uploaded}}.',
     description: 'Toast after save: inline base64 images were replaced with links to course Files',
   },
   imagesFailedOnSave: {
     id: 'authoring.tinymce.imagesFailedOnSave',
-    defaultMessage:
-      '{failed, plural, one {# image} other {# images}} could not be uploaded to Files and stayed inside the component.',
+    defaultMessage: '{failed, plural, one {# image} other {# images}} could not be uploaded to Files and stayed inside the component.',
     description: 'Toast after save when some inline base64 images could not be uploaded to course Files',
   },
   // Robbo: TinyMCE ships without a Russian language pack here; the block format list and the «Label» button

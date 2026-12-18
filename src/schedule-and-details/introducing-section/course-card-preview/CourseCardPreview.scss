@@ -10,7 +10,7 @@
 // Light brand backdrop (docs/design/robbo-brand-guidelines.md, --robbo-ui-primary-light) so the
 // white cards, the «Мои курсы» one especially, stand out from the white field.
 .robbo-card-preview-field {
-  --robbo-card-preview-field-bg: var(--robbo-ui-primary-light, #e8f8ef);
+  --robbo-card-preview-field-bg: var(--robbo-ui-primary-light, #E8F8EF);
   // Hints of the field: one point larger than the Studio form texts.
   --robbo-card-preview-field-text-up: 1pt;
 
@@ -102,13 +102,13 @@
 
 // A picture of the card: same box, nothing inside is clickable.
 .robbo-card-mock {
-  --robbo-card-mock-font: "ProximaNova", "Proxima Nova", Helvetica, Arial, sans-serif;
+  --robbo-card-mock-font: "ProximaNova", "Proxima Nova", helvetica, arial, sans-serif;
   --robbo-card-mock-radius: 10px;
-  --robbo-card-mock-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 4px 12px rgba(0, 0, 0, .05);
-  --robbo-card-mock-green: #00af41;
-  --robbo-card-mock-muted: #6b7280;
+  --robbo-card-mock-shadow: 0 1px 2px rgb(0 0 0 / .06), 0 4px 12px rgb(0 0 0 / .05);
+  --robbo-card-mock-green: #00AF41;
+  --robbo-card-mock-muted: #6B7280;
 
-  background: #fff;
+  background: #FFFFFF;
   border-radius: var(--robbo-card-mock-radius);
   box-shadow: var(--robbo-card-mock-shadow);
   box-sizing: border-box;
@@ -124,8 +124,8 @@
   --robbo-card-mock-cat-img-w: 214px; // art lane 14rem minus the 10px inset
   --robbo-card-mock-cat-img-gap: 10px;
 
-  border: 1px solid #e5e7eb;
-  color: #222;
+  border: 1px solid #E5E7EB;
+  color: #222222;
   font-size: 1rem;
   max-width: 562px;
   padding: var(--robbo-card-mock-cat-pad);
@@ -173,7 +173,7 @@
 }
 
 .robbo-card-mock__catalog-meta-item::after {
-  color: #d1d5db;
+  color: #D1D5DB;
   content: "·";
   margin-left: .65rem;
 }
@@ -186,7 +186,7 @@
 .robbo-card-mock__catalog-desc {
   -webkit-box-orient: vertical;
   color: var(--robbo-card-mock-muted);
-  display: -webkit-box;
+  display: box;
   font-size: var(--robbo-card-mock-desc-size, 1.1rem);
   -webkit-line-clamp: 4;
   line-clamp: 4;
@@ -205,15 +205,15 @@
 .robbo-card-mock__catalog-frame {
   aspect-ratio: 4 / 3;
   border-radius: 8px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, .08);
+  box-shadow: 0 1px 3px rgb(15 23 42 / .08);
   overflow: hidden;
   position: relative;
   width: 100%;
 
   .is-placeholder > & {
     align-items: center;
-    background: linear-gradient(145deg, #f8fafc 0%, #eef2f7 100%);
-    box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .06);
+    background: linear-gradient(145deg, #F8FAFC 0%, #EEF2F7 100%);
+    box-shadow: inset 0 0 0 1px rgb(15 23 42 / .06);
     display: flex;
     justify-content: center;
 
@@ -244,7 +244,7 @@
   border: 1px solid var(--robbo-card-mock-green);
   border-radius: 23px;
   box-sizing: border-box;
-  color: #fff;
+  color: #FFFFFF;
   display: flex;
   font-size: .9375rem;
   font-weight: 700;
@@ -305,7 +305,7 @@
 
 // Paragon .pgn__card-header-title-md: 22px on a 34.2px line (the status badge sits on it).
 .robbo-card-mock__dash-header {
-  color: #000;
+  color: #000000;
   flex-shrink: 0;
   font-size: 1.375rem;
   font-weight: 700;
@@ -313,7 +313,7 @@
 }
 
 .robbo-card-mock__dash-status {
-  background: #f3f4f6;
+  background: #F3F4F6;
   border-radius: 4px;
   color: var(--robbo-card-mock-muted);
   display: inline-block;
@@ -359,7 +359,7 @@
 }
 
 .robbo-card-mock__dash-progress-track {
-  background: #e5e7eb;
+  background: #E5E7EB;
   border-radius: 999px;
   flex: 1 1 auto;
   height: 5px;
@@ -443,7 +443,7 @@
 }
 
 .robbo-card-safe-zone__shade {
-  fill: rgba(15, 23, 42, .45);
+  fill: rgb(15 23 42 / .45);
 }
 
 .robbo-card-safe-zone__outline,
@@ -452,12 +452,12 @@
 }
 
 .robbo-card-safe-zone__outline {
-  stroke: rgba(15, 23, 42, .7);
+  stroke: rgb(15 23 42 / .7);
   stroke-width: 4px;
 }
 
 .robbo-card-safe-zone__frame {
-  stroke: #fff;
+  stroke: #FFFFFF;
   stroke-dasharray: 6 4;
   stroke-width: 2px;
 }
@@ -515,7 +515,7 @@
   gap: 1rem 1.25rem;
   grid-template-columns: minmax(0, 1fr);
 
-  @media (min-width: 768px) {
+  @media (width >= 768px) {
     grid-template-columns: minmax(0, 3fr) minmax(13rem, 2fr);
   }
 }
@@ -559,9 +559,9 @@
 .robbo-card-cropper__viewport {
   --robbo-card-cropper-ratio: 4 / 3;
   --robbo-card-cropper-margin: 1.75rem; // dimmed surroundings, room for the «Каталог» label
-  --robbo-card-cropper-catalog: #00af41; // brand green
-  --robbo-card-cropper-dashboard: #fff;
-  --robbo-card-cropper-shade: rgba(15, 23, 42, .6);
+  --robbo-card-cropper-catalog: #00AF41; // brand green
+  --robbo-card-cropper-dashboard: #FFFFFF;
+  --robbo-card-cropper-shade: rgb(15 23 42 / .6);
   --robbo-card-cropper-line: 2px;
 
   background: var(--pgn-color-gray-200);
@@ -615,7 +615,7 @@
 .robbo-card-cropper__bounds--catalog {
   border: var(--robbo-card-cropper-line) solid var(--robbo-card-cropper-catalog);
   // Dark hairline inside so the green line stays visible on green pictures.
-  box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .55);
+  box-shadow: inset 0 0 0 1px rgb(15 23 42 / .55);
   inset: calc(-1 * var(--robbo-card-cropper-line));
 }
 
@@ -624,10 +624,10 @@
 .robbo-card-cropper__bounds--dashboard {
   border-block: var(--robbo-card-cropper-line) solid var(--robbo-card-cropper-dashboard);
   box-shadow:
-    0 -1px 0 rgba(15, 23, 42, .55),
-    0 1px 0 rgba(15, 23, 42, .55),
-    inset 0 1px 0 rgba(15, 23, 42, .55),
-    inset 0 -1px 0 rgba(15, 23, 42, .55);
+    0 -1px 0 rgb(15 23 42 / .55),
+    0 1px 0 rgb(15 23 42 / .55),
+    inset 0 1px 0 rgb(15 23 42 / .55),
+    inset 0 -1px 0 rgb(15 23 42 / .55);
   inset-inline: 0;
 }
 
@@ -645,7 +645,7 @@
 .robbo-card-cropper__label--catalog {
   background: var(--robbo-card-cropper-catalog);
   bottom: 100%;
-  color: #fff;
+  color: #FFFFFF;
   left: calc(-1 * var(--robbo-card-cropper-line));
   margin-bottom: var(--robbo-card-cropper-line);
 }
@@ -653,7 +653,7 @@
 // Inside the band, under its top line on the right.
 .robbo-card-cropper__label--dashboard {
   background: var(--robbo-card-cropper-dashboard);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, .35);
+  box-shadow: 0 1px 2px rgb(15 23 42 / .35);
   color: #383838;
   right: .35rem;
   top: .35rem;

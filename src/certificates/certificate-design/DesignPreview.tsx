@@ -8,12 +8,18 @@
  * robbo-theme/lms/templates/certificates/_robbo-design-uploaded.html.
  */
 import {
-  CSSProperties, useLayoutEffect, useRef, useState,
+  CSSProperties,
+  useLayoutEffect,
+  useRef,
+  useState,
 } from 'react';
 import { useIntl } from '@edx/frontend-platform/i18n';
 
 import {
-  DesignField, FONT_STACKS, SHEET_HEIGHT_PX, SHEET_WIDTH_PX,
+  DesignField,
+  FONT_STACKS,
+  SHEET_HEIGHT_PX,
+  SHEET_WIDTH_PX,
 } from './designFields';
 import messages from './messages';
 
@@ -76,7 +82,10 @@ const fieldStyle = (field: DesignField): CSSProperties => {
 };
 
 const DesignPreview = ({
-  backgroundUrl, fields, values, activeIndex,
+  backgroundUrl,
+  fields,
+  values,
+  activeIndex,
 }: DesignPreviewProps) => {
   const intl = useIntl();
   const frameRef = useRef<HTMLDivElement>(null);
@@ -135,23 +144,25 @@ const DesignPreview = ({
           const className = `certificate-design-preview__field${index === activeIndex ? ' is-active' : ''}`;
           const key = `${field.type}-${index}`; // eslint-disable-line react/no-array-index-key
           if (field.type === 'signature') {
-            return values.signatureUrl ? (
-              <img
-                key={key}
-                className={className}
-                style={fieldStyle(field)}
-                src={values.signatureUrl}
-                alt=""
-              />
-            ) : (
-              <span
-                key={key}
-                className={`${className} certificate-design-preview__signature-stub`}
-                style={fieldStyle(field)}
-              >
-                {intl.formatMessage(messages.fieldTypeSignature)}
-              </span>
-            );
+            return values.signatureUrl ?
+              (
+                <img
+                  key={key}
+                  className={className}
+                  style={fieldStyle(field)}
+                  src={values.signatureUrl}
+                  alt=""
+                />
+              ) :
+              (
+                <span
+                  key={key}
+                  className={`${className} certificate-design-preview__signature-stub`}
+                  style={fieldStyle(field)}
+                >
+                  {intl.formatMessage(messages.fieldTypeSignature)}
+                </span>
+              );
           }
           // data-fit keeps the configured size so the effect can restart shrinking from it.
           return (

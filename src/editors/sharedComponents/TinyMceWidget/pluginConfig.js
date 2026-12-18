@@ -98,7 +98,9 @@ const pluginConfig = ({ placeholder, editorType, enableImageUpload }) => {
         statusbar,
         // Robbo: format names in the site language («Абзац» instead of «Paragraph»).
         block_formats: [
-          ...[1, 2, 3, 4, 5, 6].map((level) => `${formatAppMessage(messages.robboBlockFormatHeading, { level })}=h${level}`),
+          ...[1, 2, 3, 4, 5, 6].map((level) =>
+            `${formatAppMessage(messages.robboBlockFormatHeading, { level })}=h${level}`
+          ),
           `${formatAppMessage(messages.robboBlockFormatDiv)}=div`,
           `${formatAppMessage(messages.robboBlockFormatParagraph)}=p`,
           `${formatAppMessage(messages.robboBlockFormatPreformatted)}=pre`,

@@ -33,6 +33,12 @@
 @import "legacy-libraries-migration/";
 @import "container-comparison/";
 
+// Robbo: Studio on phones and long outline titles (one file, layout corrections only).
+@import "robbo-studio-mobile";
+
+// Robbo: TinyMCE dialogs and menus in brand green instead of the skin's blue.
+@import "robbo-tinymce-brand";
+
 // To apply the glow effect to the selected Section/Subsection, in the Course Outline
 div.row:has(> div > div.highlight) {
   animation: 5s glow;
@@ -75,9 +81,3 @@ mark {
 .border-left-purple {
   border-left: 3px solid #5E35B1 !important;
 }
-
-// Robbo: Studio on phones and long outline titles (one file, layout corrections only).
-@import "robbo-studio-mobile";
-
-// Robbo: TinyMCE dialogs and menus in brand green instead of the skin's blue.
-@import "robbo-tinymce-brand";
