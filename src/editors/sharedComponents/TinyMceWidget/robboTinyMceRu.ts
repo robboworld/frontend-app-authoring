@@ -12,7 +12,9 @@
  */
 import tinymce from 'tinymce';
 
-const RU: Record<string, string> = {
+import { RU_DIALOGS } from './robboTinyMceRuDialogs';
+
+export const RU_EDITOR: Record<string, string> = {
   Undo: 'Отменить',
   Redo: 'Повторить',
   Blocks: 'Стиль текста',
@@ -71,7 +73,6 @@ const RU: Record<string, string> = {
   Close: 'Закрыть',
   Insert: 'Вставить',
   Ok: 'ОК',
-  OK: 'ОК',
   Yes: 'Да',
   No: 'Нет',
   General: 'Основные',
@@ -115,9 +116,6 @@ const RU: Record<string, string> = {
   'Copy column': 'Копировать столбец',
   'Paste column before': 'Вставить столбец слева',
   'Paste column after': 'Вставить столбец справа',
-  'Table Properties': 'Свойства таблицы',
-  'Cell Properties': 'Свойства ячейки',
-  'Row Properties': 'Свойства строки',
   // Short: the table dialog puts these two labels side by side in narrow columns.
   'Cell spacing': 'Между ячейками',
   'Cell padding': 'Поля ячеек',
@@ -163,7 +161,6 @@ const RU: Record<string, string> = {
   'Travel and Places': 'Путешествия и места',
   Objects: 'Предметы',
   Flags: 'Флаги',
-  'Special Character': 'Специальный символ',
   Currency: 'Валюты',
   Text: 'Текст',
   Quotations: 'Кавычки',
@@ -173,7 +170,6 @@ const RU: Record<string, string> = {
   Arrows: 'Стрелки',
 
   // Link dialog.
-  'Insert/Edit Link': 'Вставить или изменить ссылку',
   URL: 'Адрес ссылки',
   'Text to display': 'Текст ссылки',
   'Open link in...': 'Где открыть',
@@ -187,7 +183,6 @@ const RU: Record<string, string> = {
 
   // Custom colour dialog and the colour swatches (their names are read by screen readers).
   'Color Picker': 'Выбор цвета',
-  'Color picker': 'Выбор цвета',
   'Red component': 'Красный',
   'Green component': 'Зелёный',
   'Blue component': 'Синий',
@@ -236,7 +231,7 @@ export const getRobboTinyMceLanguage = (locale: string): string | undefined => {
   }
   // Registered before the editor starts, so TinyMCE does not try to download langs/ru.js.
   if (!tinymce.util.I18n.hasCode('ru')) {
-    tinymce.addI18n('ru', RU);
+    tinymce.addI18n('ru', { ...RU_EDITOR, ...RU_DIALOGS });
   }
   return 'ru';
 };
