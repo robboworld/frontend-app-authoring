@@ -1,5 +1,5 @@
 import { useSelector } from 'react-redux';
-import { getConfig, setConfig } from '@edx/frontend-platform';
+import { getConfig, initializeMockApp, setConfig } from '@edx/frontend-platform';
 import { renderHook, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactNode } from 'react';
@@ -522,7 +522,10 @@ describe('header utils', () => {
   });
 
   describe('getToolsMenuItems', () => {
+    const courseAuthor = { userId: 3, username: 'author', administrator: false, roles: [] };
+
     beforeEach(() => {
+      initializeMockApp({ authenticatedUser: courseAuthor });
       jest.mocked(useCourseUserPermissions).mockReturnValue({
         isLoading: false,
         isAuthzEnabled: false,
@@ -532,6 +535,15 @@ describe('header utils', () => {
         canExportCourse: true,
         canExportTags: true,
       } as ReturnType<typeof useCourseUserPermissions>);
+    });
+
+    it('links platform staff to course history in the LMS', () => {
+      initializeMockApp({ authenticatedUser: { ...courseAuthor, administrator: true } });
+      const { result } = renderHook(() => useToolsMenuItems('course-123'), { wrapper: createWrapper() });
+      expect(result.current).toContainEqual({
+        href: `${getConfig().LMS_BASE_URL}/robbo/course-history/course-123/`,
+        title: messages['header.links.robboCourseHistory'].defaultMessage,
+      });
     });
 
     it('when tags enabled should include export tags option', () => {
