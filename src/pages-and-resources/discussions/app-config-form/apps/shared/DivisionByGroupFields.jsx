@@ -79,7 +79,7 @@ const DivisionByGroupFields = () => {
       {!cohortsEnabled
         && (
           <Alert className="bg-light-200 font-weight-normal h5" id="alert">
-            {intl.formatMessage(messages.cohortsEnabled)}
+            {intl.formatMessage(messages.cohortsEnabled)}{' '}
             <Hyperlink destination={learningCourseURL} target="_blank">
               {intl.formatMessage(messages.instructorDashboard)}
             </Hyperlink>

@@ -46,16 +46,16 @@ const DiscussionRestriction = () => {
         data-testid={restriction.value}
         variant="plain"
         className={classNames(
-          'w-100 font-size-14 font-weight-500 line-height-20 py-7px border-light-400 unselected-button',
+          'w-100 font-size-14 font-weight-500 line-height-20 py-7px px-1 text-wrap border-light-400 unselected-button',
           {
             'text-white bg-primary-500 selected-button': selectedRestrictionOption === restriction.value,
           },
         )}
         onClick={() => handleClick(restriction.value)}
       >
-        {restriction.label}
+        {intl.formatMessage(restriction.label)}
       </Button>
-    )), [selectedRestrictionOption]);
+    )), [intl, selectedRestrictionOption]);
 
   const selectedRestrictionMessage = useMemo(() => (
     discussionRestrictionOptions.find(option => option.value === selectedRestrictionOption).message
@@ -69,7 +69,7 @@ const DiscussionRestriction = () => {
       <ButtonGroup className="mb-2 w-100" toggle size="sm">
         {discussionRestrictionButtons}
       </ButtonGroup>
-      <div className="small text-muted font-size-14 height-24">
+      <div className="small text-muted font-size-14">
         {intl.formatMessage(selectedRestrictionMessage)}
       </div>
       {(postingRestrictions !== discussionRestriction.ENABLED

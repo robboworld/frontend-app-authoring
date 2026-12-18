@@ -27,9 +27,9 @@ export const discussionRestriction = {
 };
 
 export const discussionRestrictionLabels = {
-  OFF: 'Off',
-  ON: 'On',
-  SCHEDULED: 'Scheduled',
+  OFF: messages.restrictionOff,
+  ON: messages.restrictionOn,
+  SCHEDULED: messages.restrictionScheduled,
 };
 
 export const discussionRestrictionOptions = [

@@ -50,13 +50,13 @@ const DiscussionRestrictionItem = ({
     <CollapseCardHeading
       isOpen={isOpen}
       expandHeadingText={intl.formatMessage(messages.configureRestrictedDates)}
-      collapseHeadingText={formatRestrictedDates(restrictedDate)}
+      collapseHeadingText={formatRestrictedDates(restrictedDate, intl.locale)}
       badgeVariant={badgeVariant[restrictedDate.status]}
       badgeStatus={intl.formatMessage(messages.restrictedDatesStatus, {
         status: startCase(toLower(restrictedDate.status)),
       })}
     />
-  ), [restrictedDate]);
+  ), [intl, restrictedDate]);
 
   const handleShowDeletePopup = useCallback(() => {
     setShowDeletePopup(true);

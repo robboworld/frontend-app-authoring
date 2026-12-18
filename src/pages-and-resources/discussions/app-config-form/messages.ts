@@ -230,6 +230,11 @@ const messages = defineMessages({
     defaultMessage: 'Discussions can include general topics not contained to the course structure. All courses have a general topic by default.',
     description: 'Help text for adding new discussion topics that in general discussion topic section.',
   },
+  discussionTopicName: {
+    id: 'authoring.discussions.discussionTopic.name',
+    defaultMessage: 'Topic name',
+    description: 'Label for a general discussion topic name in Studio.',
+  },
   discussionTopicRequired: {
     id: 'authoring.discussions.discussionTopic.required',
     defaultMessage: 'Topic name is a required field',
@@ -400,6 +405,18 @@ const messages = defineMessages({
     id: 'authoring.discussions.restrictedDatesDeletion.help',
     defaultMessage: 'If deleted, learners will be able to post in discussions during these dates.',
     description: 'Help text for delete a upcoming restricted dates from restricted dates section.',
+  },
+  restrictionOff: {
+    id: 'authoring.discussions.restrictions.off',
+    defaultMessage: 'Off',
+  },
+  restrictionOn: {
+    id: 'authoring.discussions.restrictions.on',
+    defaultMessage: 'On',
+  },
+  restrictionScheduled: {
+    id: 'authoring.discussions.restrictions.scheduled',
+    defaultMessage: 'Scheduled',
   },
   discussionRestrictionOffLabelHelpText: {
     id: 'authoring.discussions.discussionRestrictionOff.label',

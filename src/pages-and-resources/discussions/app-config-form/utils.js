@@ -62,7 +62,7 @@ export const formatRestrictedDates = ({
   startTime,
   endDate,
   endTime,
-}) => {
+}, locale = 'en') => {
   let formattedDate;
   const hasSameDay = isSameDay(startDate, endDate);
   const hasSameMonth = isSameMonth(startDate, endDate);
@@ -72,6 +72,18 @@ export const formatRestrictedDates = ({
   const mEndDate = moment(endDate);
   const mStartDateTime = decodeDateTime(startDate, startOfDayTime(startTime));
   const mEndDateTime = decodeDateTime(endDate, endOfDayTime(endTime));
+
+  if (locale.startsWith('ru')) {
+    if (!mStartDate.isValid() || !mEndDate.isValid()) {
+      return '';
+    }
+    const format = isTimeAvailable ? 'DD.MM.YYYY HH:mm' : 'DD.MM.YYYY';
+    if (hasSameDay && !isTimeAvailable) {
+      return mStartDate.format(format);
+    }
+    const endFormat = hasSameDay ? 'HH:mm' : format;
+    return `${mStartDateTime.format(format)} — ${mEndDateTime.format(endFormat)}`;
+  }
 
   if (hasSameDay && !isTimeAvailable) {
     formattedDate = mStartDate.format('MMMM D, YYYY');
