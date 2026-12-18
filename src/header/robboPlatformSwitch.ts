@@ -15,14 +15,15 @@ const BLOCK_KEY_RE = /block-v1:([^/?#+]+)\+([^/?#+]+)\+([^/?#+]+)\+type@[^/?#+]+
 const safeDecode = (value: string): string => {
   try {
     return decodeURIComponent(value || '');
-  } catch (e) {
+  } catch {
     return value || '';
   }
 };
 
 // Keys keep `:`, `+` and `@` in paths, as Open edX writes them.
-const encodeKey = (key: string): string => encodeURIComponent(key)
-  .replace(/%3A/g, ':').replace(/%2B/g, '+').replace(/%40/g, '@');
+const encodeKey = (key: string): string =>
+  encodeURIComponent(key)
+    .replace(/%3A/g, ':').replace(/%2B/g, '+').replace(/%40/g, '@');
 
 const join = (root: string, path: string): string => `${String(root || '').replace(/\/$/, '')}${path}`;
 
@@ -32,14 +33,15 @@ export const courseKeyOfBlock = (blockKey: string): string | null => {
 };
 
 /** `?a=1&b=2` → pairs; `+` stays `+` (course keys carry it unencoded). */
-const queryParams = (search: string): [string, string][] => String(search || '')
-  .replace(/^\?/, '')
-  .split('&')
-  .filter(Boolean)
-  .map((part) => {
-    const [name, ...rest] = part.split('=');
-    return [safeDecode(name), safeDecode(rest.join('='))];
-  });
+const queryParams = (search: string): [string, string][] =>
+  String(search || '')
+    .replace(/^\?/, '')
+    .split('&')
+    .filter(Boolean)
+    .map((part) => {
+      const [name, ...rest] = part.split('=');
+      return [safeDecode(name), safeDecode(rest.join('='))];
+    });
 
 /**
  * LMS page for the course section open in Studio, or `null` when the page is not about a course
@@ -92,7 +94,9 @@ export const lmsUrlForStudioPath = (rawPath: string, search: string, lmsRoot: st
 const LOCATION_EVENT = 'robbo:locationchange';
 
 declare global {
-  interface Window { robboHistoryWatched?: boolean }
+  interface Window {
+    robboHistoryWatched?: boolean;
+  }
 }
 
 /** SPA navigations (`history.pushState`) do not fire `popstate`: announce them once per page. */

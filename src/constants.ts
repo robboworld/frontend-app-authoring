@@ -28,18 +28,42 @@ export const BADGE_STATES = {
  * Access properties at call time (getters), not at module load.
  */
 export const NOTIFICATION_MESSAGES = {
-  get adding() { return formatAppMessage(notificationMessages.adding); },
-  get saving() { return formatAppMessage(notificationMessages.saving); },
-  get duplicating() { return formatAppMessage(notificationMessages.duplicating); },
-  get deleting() { return formatAppMessage(notificationMessages.deleting); },
-  get copying() { return formatAppMessage(notificationMessages.copying); },
-  get pasting() { return formatAppMessage(notificationMessages.pasting); },
-  get discardChanges() { return formatAppMessage(notificationMessages.discardChanges); },
-  get moving() { return formatAppMessage(notificationMessages.moving); },
-  get undoMoving() { return formatAppMessage(notificationMessages.undoMoving); },
-  get publishing() { return formatAppMessage(notificationMessages.publishing); },
-  get hidingFromStudents() { return formatAppMessage(notificationMessages.hidingFromStudents); },
-  get makingVisibleToStudents() { return formatAppMessage(notificationMessages.makingVisibleToStudents); },
+  get adding() {
+    return formatAppMessage(notificationMessages.adding);
+  },
+  get saving() {
+    return formatAppMessage(notificationMessages.saving);
+  },
+  get duplicating() {
+    return formatAppMessage(notificationMessages.duplicating);
+  },
+  get deleting() {
+    return formatAppMessage(notificationMessages.deleting);
+  },
+  get copying() {
+    return formatAppMessage(notificationMessages.copying);
+  },
+  get pasting() {
+    return formatAppMessage(notificationMessages.pasting);
+  },
+  get discardChanges() {
+    return formatAppMessage(notificationMessages.discardChanges);
+  },
+  get moving() {
+    return formatAppMessage(notificationMessages.moving);
+  },
+  get undoMoving() {
+    return formatAppMessage(notificationMessages.undoMoving);
+  },
+  get publishing() {
+    return formatAppMessage(notificationMessages.publishing);
+  },
+  get hidingFromStudents() {
+    return formatAppMessage(notificationMessages.hidingFromStudents);
+  },
+  get makingVisibleToStudents() {
+    return formatAppMessage(notificationMessages.makingVisibleToStudents);
+  },
   empty: '',
 };
 
@@ -68,35 +92,51 @@ export const UPLOAD_FILE_MAX_SIZE = 20 * 1024 * 1024; // 100mb
 export const COURSE_BLOCK_NAMES = {
   chapter: {
     id: 'chapter',
-    get name() { return formatAppMessage(courseBlockNameMessages.chapter); },
+    get name() {
+      return formatAppMessage(courseBlockNameMessages.chapter);
+    },
   },
   sequential: {
     id: 'sequential',
-    get name() { return formatAppMessage(courseBlockNameMessages.sequential); },
+    get name() {
+      return formatAppMessage(courseBlockNameMessages.sequential);
+    },
   },
   vertical: {
     id: 'vertical',
-    get name() { return formatAppMessage(courseBlockNameMessages.vertical); },
+    get name() {
+      return formatAppMessage(courseBlockNameMessages.vertical);
+    },
   },
   libraryContent: {
     id: 'library_content',
-    get name() { return formatAppMessage(courseBlockNameMessages.libraryContent); },
+    get name() {
+      return formatAppMessage(courseBlockNameMessages.libraryContent);
+    },
   },
   splitTest: {
     id: 'split_test',
-    get name() { return formatAppMessage(courseBlockNameMessages.splitTest); },
+    get name() {
+      return formatAppMessage(courseBlockNameMessages.splitTest);
+    },
   },
   component: {
     id: 'component',
-    get name() { return formatAppMessage(courseBlockNameMessages.component); },
+    get name() {
+      return formatAppMessage(courseBlockNameMessages.component);
+    },
   },
   itembank: {
     id: 'itembank',
-    get name() { return formatAppMessage(courseBlockNameMessages.itembank); },
+    get name() {
+      return formatAppMessage(courseBlockNameMessages.itembank);
+    },
   },
   legacyLibraryContent: {
     id: 'library_content',
-    get name() { return formatAppMessage(courseBlockNameMessages.legacyLibraryContent); },
+    get name() {
+      return formatAppMessage(courseBlockNameMessages.legacyLibraryContent);
+    },
   },
 };
 

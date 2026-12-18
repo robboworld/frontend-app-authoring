@@ -13,7 +13,15 @@ import { Form, Icon, IconButton } from '@openedx/paragon';
 import { Close } from '@openedx/paragon/icons';
 
 import {
-  ALIGNS, DesignField, FIELD_TYPES, FONTS, FieldAlign, FieldFont, FieldType, NUMBER_LIMITS, NumericFieldKey,
+  ALIGNS,
+  DesignField,
+  FIELD_TYPES,
+  FONTS,
+  FieldAlign,
+  FieldFont,
+  FieldType,
+  NUMBER_LIMITS,
+  NumericFieldKey,
 } from './designFields';
 import messages from './messages';
 
@@ -58,7 +66,12 @@ interface FieldEditorProps {
 }
 
 const FieldEditor = ({
-  index, field, isActive, onChange, onRemove, onFocus,
+  index,
+  field,
+  isActive,
+  onChange,
+  onRemove,
+  onFocus,
 }: FieldEditorProps) => {
   const intl = useIntl();
   const id = (name: string) => `certificate-design-field-${index}-${name}`;
@@ -93,7 +106,8 @@ const FieldEditor = ({
       <Form.Control
         value={field[key]}
         maxLength={100}
-        onChange={(event: ChangeEvent<HTMLInputElement>) => set(key, event.target.value)}
+        onChange={(event: ChangeEvent<HTMLInputElement>) =>
+          set(key, event.target.value)}
       />
     </Form.Group>
   );
@@ -136,7 +150,8 @@ const FieldEditor = ({
               rows={2}
               maxLength={500}
               value={field.text}
-              onChange={(event: ChangeEvent<HTMLTextAreaElement>) => set('text', event.target.value)}
+              onChange={(event: ChangeEvent<HTMLTextAreaElement>) =>
+                set('text', event.target.value)}
             />
           </Form.Group>
         )}

@@ -50,9 +50,7 @@ const BasicSection = ({
     <FormattedMessage
       {...messages.promotionTitle}
       values={{
-        smallText: (
-          <small>{intl.formatMessage(messages.promotionTitleHint)}</small>
-        ),
+        smallText: <small>{intl.formatMessage(messages.promotionTitleHint)}</small>,
       }}
     />
   );

@@ -11,7 +11,8 @@ const messages = defineMessages({
   },
   resetGroupAccessMessage: {
     id: 'course-authoring.course-outline.section.reset-group-access.message',
-    defaultMessage: 'Group restrictions will be removed from the section “{sectionName}” and everything inside it: subsections, units and components. «Hide from learners» stays as it is.',
+    defaultMessage:
+      'Group restrictions will be removed from the section “{sectionName}” and everything inside it: subsections, units and components. «Hide from learners» stays as it is.',
   },
   resetGroupAccessConfirm: {
     id: 'course-authoring.course-outline.section.reset-group-access.confirm',

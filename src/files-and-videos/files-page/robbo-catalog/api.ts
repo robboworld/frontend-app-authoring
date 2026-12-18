@@ -56,7 +56,7 @@ export async function checkUploads(courseId: string, files: File[]): Promise<Upl
 export async function uploadAsset(
   courseId: string,
   file: File,
-  { folder, onConflict }: { folder?: string | null; onConflict?: 'replace' } = {},
+  { folder, onConflict }: { folder?: string | null; onConflict?: 'replace'; } = {},
 ): Promise<UploadResult> {
   const formData = new FormData();
   formData.append('file', file);
@@ -75,7 +75,7 @@ export async function moveAssetsToFolder(
   courseId: string,
   assetIds: string[],
   folder: string,
-): Promise<{ moved: string[]; folder: string }> {
+): Promise<{ moved: string[]; folder: string; }> {
   const { data } = await getAuthenticatedHttpClient().post(`${getCatalogApiUrl(courseId)}/folders/move`, {
     asset_ids: assetIds,
     folder,

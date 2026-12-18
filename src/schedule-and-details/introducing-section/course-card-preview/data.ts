@@ -20,7 +20,7 @@ export interface CardPreviewData {
   dashboard: {
     courseRun: {
       minPassingGrade: string | number | null;
-      progress: { totalCount: number } | null;
+      progress: { totalCount: number; } | null;
     };
     enrollment: {
       isAudit: boolean;

@@ -124,16 +124,17 @@ export async function archiveUploadedDesign(designId: string): Promise<void> {
 
 /** Server message for a failed save (Russian text from the API), if any. */
 export const getApiErrorMessage = (error: unknown): string | undefined => (
-  (error as { response?: { data?: { error?: string } } })?.response?.data?.error
+  (error as { response?: { data?: { error?: string; }; }; })?.response?.data?.error
 );
 
 const certificateDesignQueryKey = (courseId: string) => ['certificates', courseId, 'robbo-design'];
 const uploadedDesignsQueryKey = ['certificates', 'robbo-uploaded-designs'];
 
-export const useCertificateDesign = (courseId: string) => useQuery({
-  queryKey: certificateDesignQueryKey(courseId),
-  queryFn: () => getCertificateDesign(courseId),
-});
+export const useCertificateDesign = (courseId: string) =>
+  useQuery({
+    queryKey: certificateDesignQueryKey(courseId),
+    queryFn: () => getCertificateDesign(courseId),
+  });
 
 export const useSetCertificateDesign = (courseId: string) => {
   const queryClient = useQueryClient();
@@ -151,18 +152,20 @@ export const useSetCourseHours = (courseId: string) => {
   });
 };
 
-export const useUploadedDesigns = (enabled: boolean) => useQuery({
-  queryKey: uploadedDesignsQueryKey,
-  queryFn: getUploadedDesigns,
-  enabled,
-});
+export const useUploadedDesigns = (enabled: boolean) =>
+  useQuery({
+    queryKey: uploadedDesignsQueryKey,
+    queryFn: getUploadedDesigns,
+    enabled,
+  });
 
 const useInvalidateDesigns = (courseId: string) => {
   const queryClient = useQueryClient();
-  return () => Promise.all([
-    queryClient.invalidateQueries({ queryKey: uploadedDesignsQueryKey }),
-    queryClient.invalidateQueries({ queryKey: certificateDesignQueryKey(courseId) }),
-  ]);
+  return () =>
+    Promise.all([
+      queryClient.invalidateQueries({ queryKey: uploadedDesignsQueryKey }),
+      queryClient.invalidateQueries({ queryKey: certificateDesignQueryKey(courseId) }),
+    ]);
 };
 
 export const useSaveUploadedDesign = (courseId: string) => {

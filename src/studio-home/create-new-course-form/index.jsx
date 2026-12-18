@@ -11,7 +11,10 @@ import PropTypes from 'prop-types';
 import { useSelector } from 'react-redux';
 import { useIntl } from '@edx/frontend-platform/i18n';
 import {
-  Button, Dropdown, Form, useCheckboxSetValues,
+  Button,
+  Dropdown,
+  Form,
+  useCheckboxSetValues,
 } from '@openedx/paragon';
 import { FileUpload as FileUploadIcon } from '@openedx/paragon/icons';
 

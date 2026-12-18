@@ -65,9 +65,7 @@ const MoveToFolderModal = ({
       <ModalDialog.Body>
         <Form onSubmit={submit}>
           <Form.RadioSet name="robbo-move-folder" value={choice} onChange={(event) => setChoice(event.target.value)}>
-            {folders.map(folder => (
-              <Form.Radio key={folder} value={folder}>{folder}</Form.Radio>
-            ))}
+            {folders.map(folder => <Form.Radio key={folder} value={folder}>{folder}</Form.Radio>)}
             <Form.Radio value="">{intl.formatMessage(messages.nodeNoFolder)}</Form.Radio>
             <Form.Radio value={NEW_FOLDER}>{intl.formatMessage(messages.moveNewFolder)}</Form.Radio>
           </Form.RadioSet>

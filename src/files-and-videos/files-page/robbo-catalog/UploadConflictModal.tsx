@@ -43,11 +43,13 @@ const UploadConflictModal = ({ courseId, folder, onUploaded }: UploadConflictMod
   const upload = async () => {
     const pending = names.map(name => ({ ...conflicts[name], choice: choices[name] || 'copy' }));
     close();
-    const outcomes = await Promise.all(pending.map(({ file, choice }) => dispatch(robboAddAssetFile(
-      courseId,
-      file,
-      choice === 'replace' ? { onConflict: 'replace' } : { folder },
-    ))));
+    const outcomes = await Promise.all(pending.map(({ file, choice }) =>
+      dispatch(robboAddAssetFile(
+        courseId,
+        file,
+        choice === 'replace' ? { onConflict: 'replace' } : { folder },
+      ))
+    ));
     onUploaded(outcomes);
   };
 
@@ -83,22 +85,22 @@ const UploadConflictModal = ({ courseId, folder, onUploaded }: UploadConflictMod
                     {intl.formatMessage(messages.conflictFolder, { folder: check.existing.robboFolder })}
                   </p>
                 )}
-                {usage.length ? (
-                  <div className="small mb-2">
-                    {intl.formatMessage(messages.conflictUsedIn)}
-                    <ul className="mb-0 pl-3">
-                      {usage.slice(0, USAGE_PREVIEW).map((location, index) => (
-                        // eslint-disable-next-line react/no-array-index-key
-                        <li key={index}>{formatUsageLocation(intl, location)}</li>
-                      ))}
-                      {usage.length > USAGE_PREVIEW && (
-                        <li>{intl.formatMessage(messages.conflictMore, { count: usage.length - USAGE_PREVIEW })}</li>
-                      )}
-                    </ul>
-                  </div>
-                ) : (
-                  <p className="small mb-2">{intl.formatMessage(messages.conflictNotUsed)}</p>
-                )}
+                {usage.length ?
+                  (
+                    <div className="small mb-2">
+                      {intl.formatMessage(messages.conflictUsedIn)}
+                      <ul className="mb-0 pl-3">
+                        {usage.slice(0, USAGE_PREVIEW).map((location, index) => (
+                          // eslint-disable-next-line react/no-array-index-key
+                          <li key={index}>{formatUsageLocation(intl, location)}</li>
+                        ))}
+                        {usage.length > USAGE_PREVIEW && (
+                          <li>{intl.formatMessage(messages.conflictMore, { count: usage.length - USAGE_PREVIEW })}</li>
+                        )}
+                      </ul>
+                    </div>
+                  ) :
+                  <p className="small mb-2">{intl.formatMessage(messages.conflictNotUsed)}</p>}
                 <Form.RadioSet
                   name={`robbo-conflict-${name}`}
                   aria-label={intl.formatMessage(messages.conflictChoiceLabel, { name })}

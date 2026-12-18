@@ -11,7 +11,6 @@ import { LoadingSpinner } from '@src/generic/Loading';
 import { useCallback } from 'react';
 import {
   COURSE_BLOCK_NAMES,
-  OUTLINE_CATEGORY_CONFIG,
   CONTAINER_CATEGORY_CONFIG,
 } from './constants';
 import { useCreateCourseBlock } from '@src/course-outline/data';

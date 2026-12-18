@@ -112,7 +112,7 @@ const sortNodes = (nodes: CatalogNode[]) => {
 
 /** Course outline tree (section → subsection → unit) of the files used in blocks. */
 const buildOutline = (assets: CatalogAsset[]): CatalogNode[] => {
-  const nodes = new Map<string, CatalogNode & { assetIds: Set<string> }>();
+  const nodes = new Map<string, CatalogNode & { assetIds: Set<string>; }>();
   const roots: CatalogNode[] = [];
   assets.forEach(asset => {
     (asset.usageLocations || []).forEach(location => {
@@ -120,7 +120,7 @@ const buildOutline = (assets: CatalogAsset[]): CatalogNode[] => {
       if (!path?.length) {
         return;
       }
-      let parent: (CatalogNode & { assetIds: Set<string> }) | null = null;
+      let parent: (CatalogNode & { assetIds: Set<string>; }) | null = null;
       (['section', 'subsection', 'unit'] as const).forEach((kind, depth) => {
         const step = path[depth];
         if (!step) {
@@ -150,7 +150,12 @@ const countOf = (assets: CatalogAsset[], nodeId: string) => assets.filter(asset 
  */
 export const buildCatalog = (assets: CatalogAsset[], pendingFolders: string[] = []): CatalogNode[] => {
   const group = (id: string, children: CatalogNode[] = []): CatalogNode => ({
-    id, kind: 'group', label: id, count: countOf(assets, id), position: 0, children,
+    id,
+    kind: 'group',
+    label: id,
+    count: countOf(assets, id),
+    position: 0,
+    children,
   });
   const tree: CatalogNode[] = [group(NODE_ALL)];
   [NODE_DESIGN, NODE_CERTIFICATE, NODE_PAGES, NODE_SETTINGS].forEach(id => {

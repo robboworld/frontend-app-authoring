@@ -9,7 +9,14 @@
  */
 
 export const FIELD_TYPES = [
-  'recipient', 'course', 'date', 'hours', 'signatory_name', 'signatory_title', 'signature', 'text',
+  'recipient',
+  'course',
+  'date',
+  'hours',
+  'signatory_name',
+  'signatory_title',
+  'signature',
+  'text',
 ] as const;
 export type FieldType = typeof FIELD_TYPES[number];
 
@@ -39,7 +46,7 @@ export interface DesignField {
 export type NumericFieldKey = 'x' | 'y' | 'width' | 'fontSize' | 'lines';
 
 /** min / max / step for the number inputs (same ranges as the server). */
-export const NUMBER_LIMITS: Record<NumericFieldKey, { min: number; max: number; step: number }> = {
+export const NUMBER_LIMITS: Record<NumericFieldKey, { min: number; max: number; step: number; }> = {
   x: { min: 0, max: 100, step: 0.5 },
   y: { min: 0, max: 100, step: 0.5 },
   width: { min: 1, max: 100, step: 0.5 },
@@ -50,9 +57,9 @@ export const NUMBER_LIMITS: Record<NumericFieldKey, { min: number; max: number; 
 export const MAX_FIELDS = 20;
 
 export const FONT_STACKS: Record<FieldFont, string> = {
-  proxima: "'ProximaNova', Helvetica, Arial, sans-serif",
+  proxima: '\'ProximaNova\', Helvetica, Arial, sans-serif',
   sans: 'Helvetica, Arial, sans-serif',
-  serif: "Georgia, 'Times New Roman', serif",
+  serif: 'Georgia, \'Times New Roman\', serif',
 };
 
 /** A4 landscape at 96 dpi — the sheet is laid out at this size and scaled to fit. */

@@ -116,7 +116,7 @@
 .create-course-modules {
   // same right edge as the inputs: Paragon gives their decorator group this end margin from 576px (sm) up
   .create-course-modules__dropdown {
-    @media (min-width: 576px) {
+    @media (width >= 576px) {
       margin-inline-end: var(--pgn-spacing-form-control-gutter);
     }
   }

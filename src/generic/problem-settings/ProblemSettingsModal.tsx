@@ -174,7 +174,7 @@ export const ProblemSettingsModal = ({
               <Form.Text>
                 {intl.formatMessage(messages.shuffleHint, { count: summary.data.choiceProblems })}
                 {summary.data.skippedChoiceProblems > 0 && (
-                  <> {intl.formatMessage(messages.shuffleSkipped, { count: summary.data.skippedChoiceProblems })}</>
+                  <>{intl.formatMessage(messages.shuffleSkipped, { count: summary.data.skippedChoiceProblems })}</>
                 )}
               </Form.Text>
             </Form.Group>

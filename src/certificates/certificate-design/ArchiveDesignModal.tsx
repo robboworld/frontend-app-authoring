@@ -8,7 +8,11 @@
  */
 import { useIntl } from '@edx/frontend-platform/i18n';
 import {
-  ActionRow, Alert, AlertModal, Button, StatefulButton,
+  ActionRow,
+  Alert,
+  AlertModal,
+  Button,
+  StatefulButton,
 } from '@openedx/paragon';
 
 import { useCourseAuthoringContext } from '@src/CourseAuthoringContext';
@@ -16,7 +20,7 @@ import { getApiErrorMessage, useArchiveUploadedDesign } from './api';
 import messages from './messages';
 
 interface ArchiveDesignModalProps {
-  design: { id: string; title: string } | null;
+  design: { id: string; title: string; } | null;
   onClose: () => void;
   onArchived?: () => void;
 }
@@ -41,7 +45,7 @@ const ArchiveDesignModal = ({ design, onClose, onArchived }: ArchiveDesignModalP
       title={intl.formatMessage(messages.editorArchiveTitle, { title: design?.title ?? '' })}
       isOpen={!!design}
       onClose={onClose}
-      footerNode={(
+      footerNode={
         <ActionRow>
           <Button variant="tertiary" onClick={onClose}>{intl.formatMessage(messages.editorCancel)}</Button>
           <StatefulButton
@@ -55,7 +59,7 @@ const ArchiveDesignModal = ({ design, onClose, onArchived }: ArchiveDesignModalP
             onClick={handleArchive}
           />
         </ActionRow>
-      )}
+      }
     >
       {archiveMutation.isError && (
         <Alert variant="danger">

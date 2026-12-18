@@ -34,7 +34,14 @@ interface CatalogCardMockProps {
 }
 
 const CatalogCardMock = ({
-  imageUrl, imageSize, title, startDate, advertisedStart, shortDescription, overview, safeZone,
+  imageUrl,
+  imageSize,
+  title,
+  startDate,
+  advertisedStart,
+  shortDescription,
+  overview,
+  safeZone,
 }: CatalogCardMockProps) => {
   const intl = useIntl();
   const [isPlaceholder, setIsPlaceholder] = useState(false);
@@ -62,9 +69,7 @@ const CatalogCardMock = ({
               )}
               <span className="robbo-card-mock__catalog-about">{intl.formatMessage(messages.catalogAbout)}</span>
             </p>
-            {description && (
-              <p className="robbo-card-mock__catalog-desc" style={descriptionStyle}>{description}</p>
-            )}
+            {description && <p className="robbo-card-mock__catalog-desc" style={descriptionStyle}>{description}</p>}
           </div>
           <div className={`robbo-card-mock__catalog-media${isPlaceholder ? ' is-placeholder' : ''}`}>
             <div className="robbo-card-mock__catalog-frame" style={frameStyle}>

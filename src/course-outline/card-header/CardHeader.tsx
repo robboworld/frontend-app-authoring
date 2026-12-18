@@ -347,8 +347,10 @@ const CardHeader = ({
                   {intl.formatMessage(messages.menuProctoringLinkText)}
                 </Dropdown.Item>
               )}
-              {/* Robbo: phones have no hover, so the pencil next to the title is hidden there
-                  (robbo-studio-mobile.scss) — rename from the menu instead. */}
+              {
+                /* Robbo: phones have no hover, so the pencil next to the title is hidden there
+                  (robbo-studio-mobile.scss) — rename from the menu instead. */
+              }
               <Dropdown.Item
                 className="d-md-none"
                 data-testid={`${namePrefix}-card-header__menu-rename-button`}

@@ -65,50 +65,52 @@ export const GroupAccessSection = ({
 
   return (
     <SidebarSection title={intl.formatMessage(unitInfoMessages.sidebarInfoAccessTitle)}>
-      {groupAccessFrom ? (
-        <GroupAccessLocked
-          source={groupAccessFrom}
-          itemCategory={isSubsection ? 'sequential' : 'chapter'}
-          own={itemData?.ownGroupAccess}
-          onClearOwn={onClearOwn}
-        />
-      ) : (
-        <Formik
-          initialValues={initialValues}
-          enableReinitialize
-          onSubmit={(values: Values, { resetForm }) => {
-            onSave(buildGroupAccess(
-              userPartitionInfo,
-              values.selectedPartitionIndex,
-              values.selectedGroups,
-              values.accessMode,
-            ));
-            resetForm({ values });
-          }}
-        >
-          {({ values, setFieldValue, dirty }) => (
-            <Form>
-              <AccessEditComponent
-                selectedPartitionIndex={values.selectedPartitionIndex}
-                setFieldValue={setFieldValue}
-                userPartitionInfo={userPartitionInfo}
-                selectedGroups={values.selectedGroups}
-                accessMode={values.accessMode}
-              />
-              <PForm.Text className="mt-2">
-                <FormattedMessage
-                  {...(isSubsection ? configureMessages.subsectionAccessHint : configureMessages.sectionAccessHint)}
+      {groupAccessFrom ?
+        (
+          <GroupAccessLocked
+            source={groupAccessFrom}
+            itemCategory={isSubsection ? 'sequential' : 'chapter'}
+            own={itemData?.ownGroupAccess}
+            onClearOwn={onClearOwn}
+          />
+        ) :
+        (
+          <Formik
+            initialValues={initialValues}
+            enableReinitialize
+            onSubmit={(values: Values, { resetForm }) => {
+              onSave(buildGroupAccess(
+                userPartitionInfo,
+                values.selectedPartitionIndex,
+                values.selectedGroups,
+                values.accessMode,
+              ));
+              resetForm({ values });
+            }}
+          >
+            {({ values, setFieldValue, dirty }) => (
+              <Form>
+                <AccessEditComponent
+                  selectedPartitionIndex={values.selectedPartitionIndex}
+                  setFieldValue={setFieldValue}
+                  userPartitionInfo={userPartitionInfo}
+                  selectedGroups={values.selectedGroups}
+                  accessMode={values.accessMode}
                 />
-              </PForm.Text>
-              {dirty && (
-                <Button className="mt-3" type="submit" variant="primary">
-                  <FormattedMessage {...unitInfoMessages.visibilitySaveGroupsButton} />
-                </Button>
-              )}
-            </Form>
-          )}
-        </Formik>
-      )}
+                <PForm.Text className="mt-2">
+                  <FormattedMessage
+                    {...(isSubsection ? configureMessages.subsectionAccessHint : configureMessages.sectionAccessHint)}
+                  />
+                </PForm.Text>
+                {dirty && (
+                  <Button className="mt-3" type="submit" variant="primary">
+                    <FormattedMessage {...unitInfoMessages.visibilitySaveGroupsButton} />
+                  </Button>
+                )}
+              </Form>
+            )}
+          </Formik>
+        )}
     </SidebarSection>
   );
 };

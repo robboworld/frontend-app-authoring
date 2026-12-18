@@ -233,8 +233,7 @@ const ImportDetailsContent = () => {
       <Stack gap={3}>
         <Helmet>
           <title>
-            {libraryData?.title || ''} | {intl.formatMessage(messages.importSuccessfulAlertTitle)} |{' '}
-            {getSiteName()}
+            {libraryData?.title || ''} | {intl.formatMessage(messages.importSuccessfulAlertTitle)} | {getSiteName()}
           </title>
         </Helmet>
         <Alert
@@ -338,8 +337,7 @@ const ImportDetailsContent = () => {
       <Stack gap={3}>
         <Helmet>
           <title>
-            {libraryData?.title || ''} | {intl.formatMessage(messages.importPartialAlertTitle)} |{' '}
-            {getSiteName()}
+            {libraryData?.title || ''} | {intl.formatMessage(messages.importPartialAlertTitle)} | {getSiteName()}
           </title>
         </Helmet>
         <Alert

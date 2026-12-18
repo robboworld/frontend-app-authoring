@@ -71,16 +71,17 @@ export const parseDate = (value?: string | null): Date | null => {
 };
 
 /** robbo_catalog._course_card_meta: start date as dd.mm.yyyy (UTC, like strftime on the server). */
-export const formatCatalogDate = (date: Date): string => [
-  String(date.getUTCDate()).padStart(2, '0'),
-  String(date.getUTCMonth() + 1).padStart(2, '0'),
-  date.getUTCFullYear(),
-].join('.');
+export const formatCatalogDate = (date: Date): string =>
+  [
+    String(date.getUTCDate()).padStart(2, '0'),
+    String(date.getUTCMonth() + 1).padStart(2, '0'),
+    date.getUTCFullYear(),
+  ].join('.');
 
-export interface ImageSize {
+export type ImageSize = {
   width: number;
   height: number;
-}
+};
 
 export interface ImageRect {
   x: number;
@@ -136,12 +137,18 @@ const getCoverVisibleRect = (
   if (width / height > frameRatio) {
     const visibleWidth = height * frameRatio;
     return {
-      x: (width - visibleWidth) / 2, y: 0, width: visibleWidth, height,
+      x: (width - visibleWidth) / 2,
+      y: 0,
+      width: visibleWidth,
+      height,
     };
   }
   const visibleHeight = width / frameRatio;
   return {
-    x: 0, y: (height - visibleHeight) * alignY, width, height: visibleHeight,
+    x: 0,
+    y: (height - visibleHeight) * alignY,
+    width,
+    height: visibleHeight,
   };
 };
 
@@ -161,7 +168,10 @@ export const getSafeZone = (size: ImageSize): ImageRect | null => {
     return null;
   }
   return {
-    x, y, width: right - x, height: bottom - y,
+    x,
+    y,
+    width: right - x,
+    height: bottom - y,
   };
 };
 
@@ -192,7 +202,10 @@ const clampCrop = (crop: CropRect, { width, height }: ImageSize): CropRect => ({
 export const getInitialCrop = (size: ImageSize, ratio: number): CropRect => {
   const width = getMaxCropWidth(size, ratio);
   return {
-    x: (size.width - width) / 2, y: 0, width, height: width / ratio,
+    x: (size.width - width) / 2,
+    y: 0,
+    width,
+    height: width / ratio,
   };
 };
 
@@ -210,14 +223,17 @@ export const moveCrop = (crop: CropRect, dx: number, dy: number, size: ImageSize
 
 /** Frame saved in a cropped file (cropMetadata), fitted to the original as it is now. */
 export const restoreCrop = (
-  { x, y, width }: { x: number, y: number, width: number },
+  { x, y, width }: { x: number; y: number; width: number; },
   size: ImageSize,
   ratio: number,
 ): CropRect => {
   const maxWidth = getMaxCropWidth(size, ratio);
   const fittedWidth = clamp(width, maxWidth / getMaxZoom(size, ratio), maxWidth);
   return clampCrop({
-    x, y, width: fittedWidth, height: fittedWidth / ratio,
+    x,
+    y,
+    width: fittedWidth,
+    height: fittedWidth / ratio,
   }, size);
 };
 

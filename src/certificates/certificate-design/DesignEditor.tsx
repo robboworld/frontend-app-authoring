@@ -8,22 +8,40 @@
  * with a live preview of the sheet.
  */
 import {
-  ChangeEvent, useEffect, useMemo, useState,
+  ChangeEvent,
+  useEffect,
+  useMemo,
+  useState,
 } from 'react';
 import { getConfig } from '@edx/frontend-platform';
 import { useIntl } from '@edx/frontend-platform/i18n';
 import {
-  ActionRow, Alert, Button, Form, FullscreenModal, StatefulButton,
+  ActionRow,
+  Alert,
+  Button,
+  Form,
+  FullscreenModal,
+  StatefulButton,
 } from '@openedx/paragon';
 
 import { useCourseAuthoringContext } from '@src/CourseAuthoringContext';
 import { useCertificates } from '../data/apiHooks';
 import {
-  UploadedDesign, getApiErrorMessage, useCertificateDesign, useSaveUploadedDesign,
+  UploadedDesign,
+  getApiErrorMessage,
+  useCertificateDesign,
+  useSaveUploadedDesign,
 } from './api';
 import ArchiveDesignModal from './ArchiveDesignModal';
 import {
-  BACKGROUND_MAX_BYTES, BACKGROUND_TYPES, DesignField, FIELD_TYPES, FieldType, MAX_FIELDS, formatHours, newField,
+  BACKGROUND_MAX_BYTES,
+  BACKGROUND_TYPES,
+  DesignField,
+  FIELD_TYPES,
+  FieldType,
+  MAX_FIELDS,
+  formatHours,
+  newField,
 } from './designFields';
 import DesignPreview, { PreviewValues } from './DesignPreview';
 import FieldEditor, { FIELD_TYPE_MESSAGES } from './FieldEditor';
@@ -36,9 +54,10 @@ interface DesignEditorProps {
   onClose: () => void;
 }
 
-const today = () => new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })
-  .format(new Date())
-  .replace(/\s*г\.$/, '');
+const today = () =>
+  new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })
+    .format(new Date())
+    .replace(/\s*г\.$/, '');
 
 const DesignEditor = ({ design, defaultFields, onClose }: DesignEditorProps) => {
   const intl = useIntl();
@@ -105,7 +124,11 @@ const DesignEditor = ({ design, defaultFields, onClose }: DesignEditorProps) => 
   const handleSave = () => {
     saveMutation.mutate(
       {
-        id: design?.id, title: title.trim(), description, fields, background,
+        id: design?.id,
+        title: title.trim(),
+        description,
+        fields,
+        background,
       },
       { onSuccess: onClose },
     );
@@ -122,7 +145,7 @@ const DesignEditor = ({ design, defaultFields, onClose }: DesignEditorProps) => 
         title={intl.formatMessage(design ? messages.editorEditTitle : messages.editorCreateTitle)}
         isOpen
         onClose={onClose}
-        footerNode={(
+        footerNode={
           <ActionRow>
             {design && (
               <Button variant="outline-danger" onClick={() => setIsConfirmingArchive(true)}>
@@ -143,7 +166,7 @@ const DesignEditor = ({ design, defaultFields, onClose }: DesignEditorProps) => 
               onClick={handleSave}
             />
           </ActionRow>
-        )}
+        }
       >
         <div className="certificate-design-editor__layout">
           <div className="certificate-design-editor__form">
@@ -171,9 +194,7 @@ const DesignEditor = ({ design, defaultFields, onClose }: DesignEditorProps) => 
               <Form.Label>{intl.formatMessage(messages.editorBackgroundLabel)}</Form.Label>
               <Form.Control type="file" accept={BACKGROUND_TYPES.join(',')} onChange={handleBackground} />
               <Form.Text>{intl.formatMessage(messages.editorBackgroundHint)}</Form.Text>
-              {backgroundError && (
-                <Form.Control.Feedback type="invalid">{backgroundError}</Form.Control.Feedback>
-              )}
+              {backgroundError && <Form.Control.Feedback type="invalid">{backgroundError}</Form.Control.Feedback>}
             </Form.Group>
 
             <h3 className="certificate-design-editor__subtitle">{intl.formatMessage(messages.editorFieldsTitle)}</h3>
@@ -197,14 +218,17 @@ const DesignEditor = ({ design, defaultFields, onClose }: DesignEditorProps) => 
                   <Form.Control
                     as="select"
                     value={newFieldType}
-                    onChange={(event: ChangeEvent<HTMLSelectElement>) => setNewFieldType(event.target.value as FieldType)}
+                    onChange={(event: ChangeEvent<HTMLSelectElement>) =>
+                      setNewFieldType(event.target.value as FieldType)}
                   >
                     {FIELD_TYPES.map((type) => (
                       <option key={type} value={type}>{intl.formatMessage(FIELD_TYPE_MESSAGES[type])}</option>
                     ))}
                   </Form.Control>
                 </Form.Group>
-                <Button variant="outline-primary" onClick={addField}>{intl.formatMessage(messages.editorAddField)}</Button>
+                <Button variant="outline-primary" onClick={addField}>
+                  {intl.formatMessage(messages.editorAddField)}
+                </Button>
               </div>
             )}
           </div>

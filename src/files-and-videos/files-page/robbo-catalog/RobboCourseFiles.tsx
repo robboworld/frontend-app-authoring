@@ -48,12 +48,12 @@ const CATALOG_PARAM = 'catalog';
 // Nodes where a just-uploaded file shows up; anywhere else the list switches to «Все файлы».
 const UPLOAD_VISIBLE_NODES = [NODE_ALL, NODE_UNUSED, NODE_NO_FOLDER];
 
-type FolderDialog = { mode: 'new' } | { mode: 'rename'; name: string } | null;
+type FolderDialog = { mode: 'new'; } | { mode: 'rename'; name: string; } | null;
 
 const RobboCourseFiles = () => {
   const intl = useIntl();
   const dispatch = useDispatch<any>();
-  const { courseId } = useParams() as { courseId: string };
+  const { courseId } = useParams() as { courseId: string; };
   const { showToast } = useContext(ToastContext);
   const { canEditFiles } = useCourseUserPermissions(courseId, getFilesPermissions(courseId));
   const { assetIds } = useSelector((state: DeprecatedReduxState) => state.assets);
@@ -159,9 +159,11 @@ const RobboCourseFiles = () => {
     if (!moved) {
       return false;
     }
-    showToast(folder
-      ? intl.formatMessage(messages.movedToFolder, { count: moved.length, folder })
-      : intl.formatMessage(messages.movedOutOfFolders, { count: moved.length }));
+    showToast(
+      folder
+        ? intl.formatMessage(messages.movedToFolder, { count: moved.length, folder })
+        : intl.formatMessage(messages.movedOutOfFolders, { count: moved.length }),
+    );
     return true;
   };
 

@@ -88,20 +88,20 @@ export const CatalogTree = ({
     return (
       <li key={node.id} className={`robbo-files-tree__item robbo-files-tree__item--${node.kind}`}>
         <div className={classNames('robbo-files-tree__row', { 'is-selected': isSelected, 'is-pending': node.pending })}>
-          {hasChildren ? (
-            <IconButton
-              className="robbo-files-tree__toggle"
-              src={isExpanded ? ExpandMore : ChevronRight}
-              iconAs={Icon}
-              size="sm"
-              variant="secondary"
-              alt={intl.formatMessage(isExpanded ? messages.collapseNode : messages.expandNode, { name: label })}
-              aria-expanded={isExpanded}
-              onClick={() => onToggle(node.id)}
-            />
-          ) : (
-            <span className="robbo-files-tree__toggle-spacer" aria-hidden />
-          )}
+          {hasChildren ?
+            (
+              <IconButton
+                className="robbo-files-tree__toggle"
+                src={isExpanded ? ExpandMore : ChevronRight}
+                iconAs={Icon}
+                size="sm"
+                variant="secondary"
+                alt={intl.formatMessage(isExpanded ? messages.collapseNode : messages.expandNode, { name: label })}
+                aria-expanded={isExpanded}
+                onClick={() => onToggle(node.id)}
+              />
+            ) :
+            <span className="robbo-files-tree__toggle-spacer" aria-hidden />}
           <button
             type="button"
             className="robbo-files-tree__label"

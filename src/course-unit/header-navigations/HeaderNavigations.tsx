@@ -102,11 +102,11 @@ const HeaderNavigations = ({
             {/* Robbo: aria-disabled, not disabled: a disabled button gets no hover or focus, so no tooltip */}
             <OverlayTrigger
               placement="bottom"
-              overlay={(
+              overlay={
                 <Tooltip id="unit-view-live-tooltip">
                   {intl.formatMessage(isPublished ? messages.viewLiveTooltip : messages.viewLiveUnpublishedTooltip)}
                 </Tooltip>
-              )}
+              }
             >
               <Button
                 variant="outline-primary"

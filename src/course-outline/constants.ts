@@ -26,15 +26,21 @@ export const CHECKLIST_FILTERS = {
 export const COURSE_BLOCK_NAMES = {
   chapter: {
     id: 'chapter',
-    get name() { return formatAppMessage(courseBlockNameMessages.chapter); },
+    get name() {
+      return formatAppMessage(courseBlockNameMessages.chapter);
+    },
   },
   sequential: {
     id: 'sequential',
-    get name() { return formatAppMessage(courseBlockNameMessages.sequential); },
+    get name() {
+      return formatAppMessage(courseBlockNameMessages.sequential);
+    },
   },
   vertical: {
     id: 'vertical',
-    get name() { return formatAppMessage(courseBlockNameMessages.vertical); },
+    get name() {
+      return formatAppMessage(courseBlockNameMessages.vertical);
+    },
   },
 };
 
